@@ -11,7 +11,7 @@ parametric: no
 
 ![cover](images/cover.png)
 
-A solid 9 inch (228.6 mm) column between the SV225T tripod and the SV225 mount head, plus a plain 3 inch spacer that stacks on top for 12 inches, so a tall observer can use an 80 mm refractor with a diagonal without lying down. A 3/8-16 rod is anchored in the tripod top and carries the clamp; the riser and spacer carry compression.
+A solid 9 inch (228.6 mm) column between the SV225T tripod and the SV225 mount head, plus a plain 3 inch spacer that stacks on top for 12 inches, so a tall observer can use an 80 mm refractor with a diagonal without lying down. A 3/8-16 rod is anchored to the tripod top by a 1/4-20 bolt through the tripod's center hole and carries the clamp; the riser and spacer carry compression.
 
 ![section](images/section.png)
 
@@ -20,8 +20,8 @@ A solid 9 inch (228.6 mm) column between the SV225T tripod and the SV225 mount h
 ## Constraints
 
 - Mount base: 77.85 mm diameter measured, recessed with a rim, three ridges and a hub (about 21 mm flat around the threaded hole), female 3/8-16.
-- Tripod top: 81.8 mm diameter, flat, with a 3/8-16 threaded hole once the stock rod and spreader bar are removed.
-- Coupler nut: 14.1 mm across flats, 29.6 mm long (caliper measurement), 16 mm across the corners.
+- Tripod top: 81.8 mm diameter, flat, with a plain center hole that passes a 1/4 in bolt (no thread). The spreader attaches to the underside of the top, separate from the mount load, so nothing can be added under the plate except a bolt head.
+- Coupling nut: the original 3/8-16 coupler is 14.1 mm across flats, 29.6 mm long, 16 mm across the corners. The pocket is sized for it. The reducing coupling nut (3/8-16 to 1/4-20, about 1 in long, 1/2 in hex) fits with room to spare; check the hex width of the one you buy.
 - Rod: 3/8-16 threaded rod (a 2 ft length). The mount's threaded hole is a bit over 5/8 in deep; target 1/2 in of rod engagement. It carries the clamp; the riser carries compression.
 - Load: a scope up to 3 kg (tripod rating) on a manual alt-az head.
 - Print volume: Bambu X1 Carbon is 256 mm in Z, so a single piece cannot be 12 inches. 9 in plus a 3 in spacer reaches 12 in.
@@ -49,16 +49,15 @@ A solid 9 inch (228.6 mm) column between the SV225T tripod and the SV225 mount h
 
 ## Install
 
-Order matters. Parts: 2 ft 3/8-16 threaded rod, coupler nut, washer and 2 nuts (or one lock nut), the tripod's spreader bar with its washer and nut, the riser (and spacer if used).
+Parts: 1/4-20 bolt, washer (optional), 3/8-16 to 1/4-20 reducing coupling nut, 3/8-16 threaded rod (cut to the stack height), the riser (and spacer if used).
 
-1. Remove the tripod's stock rod.
-2. Thread the new 2 ft rod into the tripod top.
-3. Leave the target riser height plus 1/2 in of threaded rod above the tripod top (9 in riser: 9.5 in; with the 3 in spacer: 12.5 in).
-4. Install the washer and 2 nuts (or one lock nut) under the tripod top and tighten.
-5. Thread the coupler onto the rod above the tripod top and tighten it down onto the top plate.
-6. Install the spreader bar with its washer and a single nut, not crazy tight, so no clamp load runs through the plastic bar.
-7. Install the riser part(s) over the rod: the hex pocket drops over the coupler (turn the riser to line up the flats), then the spacer on top if used.
-8. Confirm 1/2 in of threaded rod shows above the top of the stack.
-9. Screw the mount down onto the exposed rod until it is firm. The mount's threaded hole is a bit over 5/8 in deep, so 1/2 in of rod leaves a margin and keeps the rod from bottoming out.
+1. Remove the tripod's center pin and its hardware. Take the spreader off if you need access to the underside of the top.
+2. Insert the 1/4-20 bolt up through the center hole from below, head against the underside of the top plate.
+3. Thread the reducing coupling nut onto the bolt from above and tighten it down onto the top plate. Hold the bolt head from below if it turns. The bolt needs about 7 mm of thread (about 6 threads) engaged in the nut: length at least the plate thickness plus 7 mm, plus a washer if used.
+4. Thread the 3/8-16 rod into the nut's 3/8 side, about 1/2 in deep. With a 1 in nut the rod length comes out equal to the stack height (9 in riser: 9 in; with the 3 in spacer: 12 in), so that 1/2 in of rod shows above the top.
+5. Refit the spreader on the underside if it does not collide with the bolt head.
+6. Slide the riser over the rod and the nut: the hex pocket drops over it. Put the spacer on top if used.
+7. Confirm 1/2 in of threaded rod shows above the top of the stack.
+8. Screw the mount down onto the exposed rod until it is firm. The mount's threaded hole is a bit over 5/8 in deep, so 1/2 in of rod leaves a margin and keeps the rod from bottoming out.
 
-The tripod and mount threads are metal. The firm clamp keeps the mount-to-riser joint closed when the head is tilted to 45 degrees.
+The mount threads are metal. The firm clamp keeps the mount-to-riser joint closed when the head is tilted to 45 degrees. The clamp load runs through the bolt head and the top plate, not the spreader.

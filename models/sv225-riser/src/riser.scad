@@ -14,7 +14,7 @@
 //   angle   taper angle from the axis, degrees; a gradual taper spreads load better than a step.
 //           The loft length is derived: (hex corner radius - rod radius) / tan(angle)
 od = 77.9;
-h = 240;
+h = 228.6; // 9 in; the spacer adds 3 in for 12 in (X1C build height is 256 mm)
 rod = 10;
 af = 14.5;
 pocket = 60;

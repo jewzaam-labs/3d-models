@@ -135,5 +135,26 @@ class Check(Base):
         self.assertTrue(any("kebab-case" in e for e in self.errors()))
 
 
+class Render(Base):
+    def stub(self, payload):
+        script = self.root / "fake_openscad.py"
+        script.write_text(f"import sys; a = sys.argv; open(a[a.index('-o') + 1], 'wb').write({payload!r})")
+        return f'"{sys.executable}" "{script}"'
+
+    def test_render_writes_stl_next_to_model(self):
+        d = self.make()
+        (d / "stl" / "thing.stl").unlink()
+        self.assertEqual(models.render(self.stub(b"abc"), check_only=False), [])
+        self.assertEqual((d / "stl" / "thing.stl").read_bytes(), b"abc")
+        self.assertFalse((d / "stl" / "thing").exists())
+
+    def test_render_check_compares_committed_stl(self):
+        d = self.make()
+        (d / "stl" / "thing.stl").write_bytes(b"abc")
+        self.assertEqual(models.render(self.stub(b"abc"), check_only=True), [])
+        errs = models.render(self.stub(b"different"), check_only=True)
+        self.assertTrue(any("stale" in e for e in errs))
+
+
 if __name__ == "__main__":
     unittest.main()

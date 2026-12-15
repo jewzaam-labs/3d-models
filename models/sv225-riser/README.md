@@ -11,7 +11,7 @@ parametric: no
 
 ![cover](images/cover.png)
 
-A solid 240 mm column between the SV225T tripod and the SV225 mount head, so a tall observer can use an 80 mm refractor with a diagonal without lying down. A 3/8-16 rod runs through the bore: tripod stud, coupler nut, rod, mount thread.
+A solid 240 mm column between the SV225T tripod and the SV225 mount head, so a tall observer can use an 80 mm refractor with a diagonal without lying down. A 3/8-16 rod clamps it: tripod stud, coupler nut (in a hex pocket at the tripod end), rod (in a rod-sized hole), mount thread.
 
 ![section](images/section.png)
 
@@ -19,7 +19,7 @@ A solid 240 mm column between the SV225T tripod and the SV225 mount head, so a t
 
 - Mount base: 77.85 mm diameter measured, recessed with a rim, three ridges and a hub (about 21 mm flat around the threaded hole), female 3/8-16.
 - Tripod top: 81.8 mm diameter, flat, male 3/8-16 stud.
-- Coupler nut: 14.1 mm across flats, 28.5 mm long, 16 mm across the corners.
+- Coupler nut: 14.1 mm across flats, 29.6 mm long (caliper measurement), 16 mm across the corners.
 - Rod: 3/8-16 threaded rod, cut to length when assembled. It carries the clamp; the riser carries compression.
 - Load: a scope up to 3 kg (tripod rating) on a manual alt-az head.
 
@@ -27,8 +27,9 @@ A solid 240 mm column between the SV225T tripod and the SV225 mount head, so a t
 
 - **Solid cylinder, flat full-face ends:** the mount's rim, ridges and hub all bear on one flat face. A ribbed or open design leaves the ridges unsupported because the ribs cannot line up with them.
 - **Outer diameter matches the mount base (77.9):** more of the mount's rim sits on the riser wall. A 76 mm first print came out about 1 mm short in radius.
-- **One straight hex bore, no pocket, no cone:** the coupler nut drops in with a tight fit (14.5 across flats against 14.1). The hex also centres the tripod end. Rejected: a stepped pocket with a 45 degree cone, which was only there to avoid an overhang.
-- **1 mm web with a 10 mm hole at the mount face:** centres the rod at the mount end. The rod thread cuts the hole, or ream it with a drill bit. The older 10.5 mm hole was slightly loose.
+- **Rod-sized hole (10 mm) from the mount face, separate hex pocket at the tripod end:** the print showed the 10 mm hole is a snug fit for the 3/8 rod and centres it, and the coupler nut fits the hex (14.5 across flats against 14.1). A hex bore all the way through left too little material under the mount's hub (about 21 mm flat around the threaded hole); with the rod-sized hole the hub sits on plastic.
+- **Pocket depth 60 mm, about twice the coupler length (29.6):** generous so the coupler cannot collide with the pocket floor, and it avoids a test print for the depth. Flat floor, no 45 degree cone: the pocket opens at the top of the print, so the wall steps outward as it rises and nothing needs supports.
+- **12 walls on a 0.4 mm nozzle (about 5 mm shell):** puts a solid outer wall under the mount's rim, where most of the compression goes. A rib under each of the mount's three ridges was considered and rejected: the mount can sit at any angle on the riser, so ribs could not line up, and the infill below the solid shell already carries that load.
 - **No chamfer:** it removes flat bearing area, and the slicer's elephant foot compensation handles the first layer.
 - **`test_plate.scad`:** a 3 mm plate with the same hex and rod hole, the rod hole off-centre and at least 10 mm from every other edge, so the fit can be checked with a short print using the final wall count.
 
@@ -37,7 +38,7 @@ A solid 240 mm column between the SV225T tripod and the SV225 mount head, so a t
 ## Print
 
 - Material: PETG. ASA also works.
-- Orientation: as exported. The mount face is on the bed and the web prints first; the bore opens upward, so nothing needs supports.
-- Walls / infill: about 10 walls, grid or honeycomb infill at 15 to 20 percent (the load is vertical compression, so straight vertical infill walls suit it).
+- Orientation: as exported. The mount face is on the bed and the hex pocket opens at the top, so nothing needs supports.
+- Walls / infill: 12 walls, honeycomb or grid infill at 20 percent (the load is vertical compression, so straight vertical infill walls suit it). Raise the bottom and top solid layers so the faces sit on a solid shell over the infill.
 - Brim recommended for the 240 mm tall ring.
 - Assembly: coupler nut on the tripod stud, rod into the coupler, slide the riser over the rod, spin the mount on until tight. Cut the rod so it stops short of the bottom of the mount's thread.

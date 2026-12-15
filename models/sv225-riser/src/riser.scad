@@ -11,15 +11,17 @@
 //   rod     rod hole diameter; the rod's thread cuts it
 //   af      hex pocket across flats; the coupler nut is 14.1 across flats
 //   pocket  full-width hex depth; about twice the coupler nut length (29.6) so nothing can collide
-//   taper   length of the loft from the rod hole to the hex; a long taper spreads load better than a step
+//   angle   taper angle from the axis, degrees; a gradual taper spreads load better than a step.
+//           The loft length is derived: (hex corner radius - rod radius) / tan(angle)
 od = 77.9;
 h = 240;
 rod = 10;
 af = 14.5;
 pocket = 60;
-taper = 20;
+angle = 10;
 
 hex_d = af / cos(30); // $fn = 6 puts a vertex on +x; circumscribed diameter = af / cos(30)
+taper = (hex_d - rod) / 2 / tan(angle);
 
 difference() {
     cylinder(d = od, h = h, $fn = 240);

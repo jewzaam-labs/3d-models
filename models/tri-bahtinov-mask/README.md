@@ -1,0 +1,37 @@
+---
+title: Tri-Bahtinov Mask
+summary: Floating tri-Bahtinov focus mask for Celestron SCTs (C9.25 EdgeHD, C6) that clears the dew heater ring.
+category: Camera
+tags: [bahtinov, tri-bahtinov, telescope, celestron, sct, focus]
+status: draft
+parametric: no
+---
+
+# Tri-Bahtinov Mask
+
+![cover](images/cover.png)
+
+A tri-Bahtinov focus mask for the front of a Celestron Schmidt-Cassegrain, generated from the focal length and aperture. A short sleeve in the centre seats on the secondary housing, so the plate floats above the corrector and clears the dew heater ring, its cable clips and the front-cell pins.
+
+## Constraints
+
+- Pattern: Takagi's tri-Bahtinov calculator (port of C.Y. Tan's generate.py, [calculator](https://satakagi.github.io/tribahtinovWebApps/Tri-Bahtinov_symmetric.html)): period p = F / 150, slit = stem = p/2, three 120 degree sectors, inner ring horizontal, outer ring tilted +-10 degrees. Slit ends are rounded.
+- C9.25 EdgeHD: aperture 235, F 2350, secondary housing 91 mm (seat radius 45.5, same as the reference mask [Printables 731680](https://www.printables.com/model/731680) that was printed and fits). Housing face is 17 mm above the corrector (measured), dew ring cable clips are 8.75 mm tall (measured), plate underside is 22 mm above the corrector.
+- C6: aperture 150, F 1500 ([Celestron](https://www.celestron.com/products/c6-optical-tube-assembly-cg-5-dovetail)), seat radius 28.75 mm from an existing C6 mask. Secondary height and dew ring unknown: `sleeve_h` 20 keeps the plate at least 20 mm above the corrector if the secondary is short, skirt 2 mm so it never reaches the corrector.
+- The three screw sectors are marked by 1, 2, 3 blind 1 mm pits on the sky face (not through holes, so no extra light).
+- Support ribs (2 mm wide, 3 mm deep) run only under solid stems, never under a slit, so they add no diffraction.
+
+## Decisions
+
+- **Seat radius with zero clearance:** copied from the printed reference. An added 0.4 mm clearance printed loose. `fittest_*` parts print just the sleeve and a full-radius strip at 0, 0.15 and 0.3 mm to tune it.
+- **No anti-rotation ribs in the skirt:** the knurled retaining ring was never measured.
+- **Other sizes:** C8, C11 and C14 EdgeHD need their housing diameter and height measured first; render them by overriding `F`, `aperture`, `obstr` and `sleeve_h` in a new top-level file.
+
+## Print
+
+- Material: PETG or PLA.
+- Orientation: sky face on the bed, sleeve and ribs pointing up.
+- Layer height / walls / infill: 0.2 mm layers, 2 walls, 15 % infill suggested, not yet printed (plate 2.4 mm).
+- Supports: none.
+- Notes: the 9.25 mask is 241 mm across, the C6 156 mm. Fit-test strips: `fittest_c925_clearance_0mm`, `_0_15mm`, `_0_3mm`, `fittest_c6`.
+

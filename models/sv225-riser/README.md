@@ -1,6 +1,6 @@
 ---
 title: SV225 Riser
-summary: Raises a Svbony SV225 alt-az mount head 240 mm above its SV225T tripod, clamped by a 3/8-16 threaded rod.
+summary: Raises a Svbony SV225 alt-az mount head 9 in (12 in with a 3 in spacer) above its SV225T tripod on a 3/8-16 rod.
 category: Telescope
 tags: [telescope, svbony, sv225, alt-az, riser, mount]
 status: draft
@@ -11,20 +11,24 @@ parametric: no
 
 ![cover](images/cover.png)
 
-A solid 240 mm column between the SV225T tripod and the SV225 mount head, so a tall observer can use an 80 mm refractor with a diagonal without lying down. A 3/8-16 rod clamps it: tripod stud, coupler nut (in a hex pocket at the tripod end), rod (in a rod-sized hole), mount thread.
+A solid 9 inch (228.6 mm) column between the SV225T tripod and the SV225 mount head, plus a plain 3 inch spacer that stacks on top for 12 inches, so a tall observer can use an 80 mm refractor with a diagonal without lying down. A 3/8-16 rod is anchored in the tripod top and carries the clamp; the riser and spacer carry compression.
 
 ![section](images/section.png)
+
+![spacer](images/spacer.png)
 
 ## Constraints
 
 - Mount base: 77.85 mm diameter measured, recessed with a rim, three ridges and a hub (about 21 mm flat around the threaded hole), female 3/8-16.
-- Tripod top: 81.8 mm diameter, flat, male 3/8-16 stud.
+- Tripod top: 81.8 mm diameter, flat, with a 3/8-16 threaded hole once the stock rod and spreader bar are removed.
 - Coupler nut: 14.1 mm across flats, 29.6 mm long (caliper measurement), 16 mm across the corners.
-- Rod: 3/8-16 threaded rod, cut to length when assembled. It carries the clamp; the riser carries compression.
+- Rod: 3/8-16 threaded rod (a 2 ft length, cut to suit). It carries the clamp; the riser carries compression.
 - Load: a scope up to 3 kg (tripod rating) on a manual alt-az head.
+- Print volume: Bambu X1 Carbon is 256 mm in Z, so a single piece cannot be 12 inches. 9 in plus a 3 in spacer reaches 12 in.
 
 ## Decisions
 
+- **9 in riser plus 3 in spacer:** the riser is 228.6 mm and the spacer 76.2 mm; together 304.8 mm (12 in). Use the riser alone for 9 in. The spacer is the top portion only: the rod hole, no pocket. Glue it to the riser to keep them together if wanted. For another height, stretch the spacer in Z in the slicer; the hole and diameter stay the same.
 - **Solid cylinder, flat full-face ends:** the mount's rim, ridges and hub all bear on one flat face. A ribbed or open design leaves the ridges unsupported because the ribs cannot line up with them.
 - **Outer diameter matches the mount base (77.9):** more of the mount's rim sits on the riser wall. A 76 mm first print came out about 1 mm short in radius.
 - **Rod-sized hole (10 mm) from the mount face, separate hex pocket at the tripod end:** the print showed the 10 mm hole is a snug fit for the 3/8 rod and centres it, and the coupler nut fits the hex (14.5 across flats against 14.1). A hex bore all the way through left too little material under the mount's hub (about 21 mm flat around the threaded hole); with the rod-sized hole the hub sits on plastic.
@@ -39,7 +43,7 @@ A solid 240 mm column between the SV225T tripod and the SV225 mount head, so a t
 ## Print
 
 - Material: PETG. ASA also works.
-- Orientation: as exported. The mount face is on the bed and the hex pocket opens at the top, so nothing needs supports.
+- Orientation: as exported. The riser's mount face is on the bed and the hex pocket opens at the top, so nothing needs supports. The spacer can print either end down.
 - Walls / infill: 12 walls, honeycomb or grid infill at 20 percent (the load is vertical compression, so straight vertical infill walls suit it). Raise the bottom and top solid layers so the faces sit on a solid shell over the infill.
-- Brim recommended for the 240 mm tall ring.
-- Assembly: coupler nut on the tripod stud, rod into the coupler, slide the riser over the rod, spin the mount on until tight. Cut the rod so it stops short of the bottom of the mount's thread.
+- Brim recommended for the tall riser.
+- Assembly: remove the tripod's stock rod and spreader bar. Thread the 3/8-16 rod through the tripod top and clamp the top plate between a lock nut (or two jam nuts) with a washer below and the coupler nut above, which sits in the riser's hex pocket. That anchors the rod in the tripod top and keeps the clamp load off the spreader bar. Slide the riser (and spacer) over the rod, then spin the mount on until tight with a wrench. Cut the rod so it stops short of the bottom of the mount's thread.

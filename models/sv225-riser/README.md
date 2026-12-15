@@ -22,7 +22,7 @@ A solid 9 inch (228.6 mm) column between the SV225T tripod and the SV225 mount h
 - Mount base: 77.85 mm diameter measured, recessed with a rim, three ridges and a hub (about 21 mm flat around the threaded hole), female 3/8-16.
 - Tripod top: 81.8 mm diameter, flat, with a 3/8-16 threaded hole once the stock rod and spreader bar are removed.
 - Coupler nut: 14.1 mm across flats, 29.6 mm long (caliper measurement), 16 mm across the corners.
-- Rod: 3/8-16 threaded rod (a 2 ft length, cut to suit). It carries the clamp; the riser carries compression.
+- Rod: 3/8-16 threaded rod (a 2 ft length). The mount's threaded hole is a bit over 5/8 in deep; target 1/2 in of rod engagement. It carries the clamp; the riser carries compression.
 - Load: a scope up to 3 kg (tripod rating) on a manual alt-az head.
 - Print volume: Bambu X1 Carbon is 256 mm in Z, so a single piece cannot be 12 inches. 9 in plus a 3 in spacer reaches 12 in.
 
@@ -46,4 +46,19 @@ A solid 9 inch (228.6 mm) column between the SV225T tripod and the SV225 mount h
 - Orientation: as exported. The riser's mount face is on the bed and the hex pocket opens at the top, so nothing needs supports. The spacer can print either end down.
 - Walls / infill: 12 walls, honeycomb or grid infill at 20 percent (the load is vertical compression, so straight vertical infill walls suit it). Raise the bottom and top solid layers so the faces sit on a solid shell over the infill.
 - Brim recommended for the tall riser.
-- Assembly: remove the tripod's stock rod and spreader bar. Thread the 3/8-16 rod through the tripod top and clamp the top plate between a lock nut (or two jam nuts) with a washer below and the coupler nut above, which sits in the riser's hex pocket. That anchors the rod in the tripod top and keeps the clamp load off the spreader bar. Slide the riser (and spacer) over the rod, then spin the mount on until tight with a wrench. Cut the rod so it stops short of the bottom of the mount's thread.
+
+## Install
+
+Order matters. Parts: 2 ft 3/8-16 threaded rod, coupler nut, washer and 2 nuts (or one lock nut), the tripod's spreader bar with its washer and nut, the riser (and spacer if used).
+
+1. Remove the tripod's stock rod.
+2. Thread the new 2 ft rod into the tripod top.
+3. Leave the target riser height plus 1/2 in of threaded rod above the tripod top (9 in riser: 9.5 in; with the 3 in spacer: 12.5 in).
+4. Install the washer and 2 nuts (or one lock nut) under the tripod top and tighten.
+5. Thread the coupler onto the rod above the tripod top and tighten it down onto the top plate.
+6. Install the spreader bar with its washer and a single nut, not crazy tight, so no clamp load runs through the plastic bar.
+7. Install the riser part(s) over the rod: the hex pocket drops over the coupler (turn the riser to line up the flats), then the spacer on top if used.
+8. Confirm 1/2 in of threaded rod shows above the top of the stack.
+9. Screw the mount down onto the exposed rod until it is firm. The mount's threaded hole is a bit over 5/8 in deep, so 1/2 in of rod leaves a margin and keeps the rod from bottoming out.
+
+The tripod and mount threads are metal. The firm clamp keeps the mount-to-riser joint closed when the head is tilted to 45 degrees.

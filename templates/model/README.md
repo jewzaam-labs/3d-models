@@ -1,10 +1,13 @@
 ---
+title: Model Name
 summary: One line, max 120 chars, what it is and what it fits.
+category: Tools
+tags: [what-it-is, thing-it-fits]
 status: draft
-tags: [category, thing-it-fits]
+parametric: no
 ---
 
-# model-name
+# Model Name
 
 ![cover](images/cover.png)
 

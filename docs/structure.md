@@ -17,7 +17,8 @@ models/
     stl/
       <name>.stl   one per top-level src file, generated
 templates/model/   copy to start a model
-docs/structure.md  this file
+docs/               structure.md (this file), workflows.md
+INDEX.md           generated model table
 scripts/models.py  structure check, index builder, renderer
 ```
 
@@ -28,19 +29,26 @@ Model directories hold exactly `README.md`, `images/`, `src/`, `stl/`. Nothing e
 - `<slug>`: lowercase kebab-case, named for the thing, not the version (`eyepiece-tray`, not `eyepiece-tray-v3`).
 - Files: lowercase `[a-z0-9]`, words joined with `_` or `-`. `src/<name>.scad` renders to `stl/<name>.stl` with the same stem.
 - A model with several printed parts has several top-level `.scad` files (`tray.scad`, `arm.scad`). Shared code goes in `src/lib/` and is pulled in with `use <lib/x.scad>`.
-- Models are self-contained. No shared library at repo root until two models actually need the same code.
+- Models are self-contained: no shared code between model directories. Libraries inside a model are fine unless `parametric: yes`.
 
 ## README
 
 Front matter, then the body. Template: [templates/model/README.md](../templates/model/README.md).
 
+Front matter mirrors what MakerWorld asks for when posting a model (name, category, tags, description).
+
 | Front matter | Rule |
 | --- | --- |
-| `summary` | one line, max 120 chars, shown in the index |
+| `title` | the model's name; must equal the H1 |
+| `summary` | one line, max 120 chars; the description shown in the index |
+| `category` | free text, one value (`Tools`, `Camera`, ...) |
+| `tags` | `[a, b]`, non-empty; what it is and what it fits (`nina`, `telescope`, `bracket`) |
 | `status` | `draft` (not printed or unproven) or `tested` (printed and fits) |
-| `tags` | `[a, b]`, non-empty; category and what it fits (`nina`, `telescope`, `bracket`) |
+| `parametric` | `yes` if the intent is to post it online as a parametric model, else `no` |
 
-Body: H1 title, cover image, one or two sentences of purpose, then H2 sections:
+`parametric: yes` means one self-contained `.scad`: exactly one top-level file, no `src/lib/`, no `use`/`include`, because hosting sites (MakerWorld) cannot resolve libraries. Models with `parametric: no` may split into several files and libraries.
+
+Body: H1 title (same as `title`), cover image, one or two sentences of purpose, then H2 sections:
 
 - `## Constraints` (required): what the design must satisfy.
 - `## Decisions` (optional): non-obvious choices and what was rejected. Only if any exist.
@@ -57,28 +65,10 @@ Parametric variables are documented in the `.scad` header comment, not the READM
 
 ## Index
 
-The root README has a model table (thumbnail from `images/cover.*`, summary, status, tags). It is generated: edit a model's front matter, run `make index`, commit. CI fails when it is stale. Humans find models by browsing the table or searching tags.
+`INDEX.md` is a generated table (thumbnail from `images/cover.*`, title, summary, category, status, tags), linked from the root README. Edit a model's front matter, run `make index`, commit. CI fails when it is stale.
 
 ## Rendering
 
-`make stl` renders every top-level `src/*.scad` to binary STL with a pinned OpenSCAD container image (`OPENSCAD_IMAGE` in the Makefile). The `render` workflow re-renders and fails if a committed STL differs. Change a `.scad`, run `make stl`, commit both together. Bump the image tag in its own PR, since it can change every STL.
+`make stl` renders the top-level `src/*.scad` of models changed since `origin/main` to binary STL with a pinned OpenSCAD container image (`OPENSCAD_IMAGE` in the Makefile). `make stl MODEL=<slug>` renders one model, `make stl SINCE=` renders all. CI renders only models changed in the PR (or merge queue entry) and fails if a committed STL differs. A change to the Makefile (for example the image pin) re-renders everything. Commit `.scad` and `.stl` together.
 
 Local OpenSCAD works too (`make stl OPENSCAD=openscad`), but a different version may produce different bytes and fail CI.
-
-## Workflows and merge queue
-
-Both workflows follow [standards/build/github-workflows.md](https://github.com/jewzaam/standards/blob/main/build/github-workflows.md): triggers `push` to main, `pull_request`, and `merge_group`; concurrency cancel; read-only token.
-
-| Workflow | Runs | Required check |
-| --- | --- | --- |
-| `structure` | `make test-tools test-structure` | yes |
-| `render` | `make test-render` | yes |
-
-Every workflow that runs on `pull_request` must also run on `merge_group`, or a queued PR never gets its required check and cannot merge. The org ruleset `main-branch-protection` enables the merge queue only when this holds.
-
-## Adding a model
-
-1. Branch in your fork. Copy `templates/model/` to `models/<slug>/` and fill it in.
-2. Add `src/*.scad`, run `make stl`, add `images/cover.png`.
-3. `make index`, then `make test`.
-4. PR to `main`.

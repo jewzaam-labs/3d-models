@@ -7,7 +7,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 import models  # noqa: E402
 
 README = """---
+title: Thing
 summary: A thing.
+category: Tools
+parametric: no
 status: draft
 tags: [clip, nina]
 ---
@@ -31,7 +34,6 @@ class Base(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         root = Path(self.tmp.name)
         (root / "models").mkdir()
-        (root / "README.md").write_text(f"x\n{models.START}\n{models.END}\n")
         models.ROOT, models.MODELS = root, root / "models"
         self.root = root
 
@@ -96,8 +98,37 @@ class Check(Base):
     def test_stale_index(self):
         self.make()
         self.errors()
-        (self.root / "README.md").write_text(f"{models.START}\nold\n{models.END}\n")
+        (self.root / "INDEX.md").write_text("old\n")
         self.assertTrue(any("stale" in e for e in models.check()))
+
+    def test_parametric_needs_single_file(self):
+        d = self.make(readme=README.replace("parametric: no", "parametric: yes"))
+        self.assertEqual(self.errors(), [])
+        (d / "src" / "thing.scad").write_text("use <lib/x.scad>;\ncube(1);")
+        (d / "src" / "lib").mkdir()
+        errs = self.errors()
+        self.assertTrue(any("no src/lib" in e for e in errs))
+        self.assertTrue(any("use/include" in e for e in errs))
+
+    def test_h1_must_match_title(self):
+        self.make(readme=README.replace("# Thing", "# Other"))
+        self.assertTrue(any("H1 must equal" in e for e in self.errors()))
+
+    def test_changed_models(self):
+        import subprocess
+        r = self.root
+        git = lambda *a: subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", *a], cwd=r, check=True, capture_output=True)  # noqa: E731
+        git("init", "-q")
+        self.make("a")
+        self.make("b")
+        git("add", "-A")
+        git("commit", "-qm", "x")
+        (r / "models" / "b" / "src" / "thing.scad").write_text("cube(2);")
+        self.assertEqual(models.changed_models("HEAD"), {"b"})
+        (r / "Makefile").write_text("x")
+        git("add", "Makefile")
+        self.assertIsNone(models.changed_models("HEAD"))
+        self.assertIsNone(models.changed_models("nonexistent-ref"))
 
     def test_bad_slug(self):
         self.make(name="Bad_Name")

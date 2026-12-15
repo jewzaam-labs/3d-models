@@ -213,8 +213,8 @@ def render(openscad, check_only, only=None):
             if only is not None and d.name not in only:
                 continue
             for scad in sorted((d / "src").glob("*.scad")):
-                # --check renders into one shared temp tree, so models are kept apart by slug there only
-                out = (tmp / d.name if check_only else d / "stl") / f"{scad.stem}.stl"
+                # same models/<slug>/stl/<name>.stl layout everywhere; --check only adds the temp prefix
+                out = (tmp / d.relative_to(ROOT) if check_only else d) / "stl" / f"{scad.stem}.stl"
                 out.parent.mkdir(parents=True, exist_ok=True)
                 rel = lambda p: p.relative_to(ROOT).as_posix()  # noqa: E731
                 r = subprocess.run(

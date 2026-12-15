@@ -138,8 +138,15 @@ class Check(Base):
 class Render(Base):
     def stub(self, payload):
         script = self.root / "fake_openscad.py"
-        script.write_text(f"import sys; a = sys.argv; open(a[a.index('-o') + 1], 'wb').write({payload!r})")
+        log = self.root / "outputs.txt"
+        script.write_text(
+            f"import sys; a = sys.argv; o = a[a.index('-o') + 1]; open(o, 'wb').write({payload!r}); "
+            f"open({str(log)!r}, 'a').write(o + ' ')"
+        )
         return f'"{sys.executable}" "{script}"'
+
+    def outputs(self):
+        return (self.root / "outputs.txt").read_text().split()
 
     def test_render_writes_stl_next_to_model(self):
         d = self.make()
@@ -154,6 +161,14 @@ class Render(Base):
         self.assertEqual(models.render(self.stub(b"abc"), check_only=True), [])
         errs = models.render(self.stub(b"different"), check_only=True)
         self.assertTrue(any("stale" in e for e in errs))
+
+    def test_check_uses_same_layout_with_a_prefix(self):
+        self.make()
+        models.render(self.stub(b"abc"), check_only=False)
+        models.render(self.stub(b"abc"), check_only=True)
+        normal, check = self.outputs()
+        self.assertEqual(normal, "models/thing/stl/thing.stl")
+        self.assertTrue(check.startswith(".tmp-render-") and check.endswith("/models/thing/stl/thing.stl"))
 
 
 if __name__ == "__main__":

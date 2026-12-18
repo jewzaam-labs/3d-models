@@ -127,7 +127,8 @@ module detents() for (a=LUG_A) let(w=4/LUG_R*180/PI, t=1/LUG_R*180/PI) hull(){ a
 // base: radiating staggered diamond lattice, 2 mm struts like the wall. NB diamonds per ring; ring spacing = half the
 // tangential pitch, so the diamonds grow outward. Solid hub (r < ~16) and solid rim under the flare.
 NB = 20; BASE_R0 = 12; BASE_RMAX = 45;
-BASE_RS = [for (k=[0:20]) let(r = BASE_R0*pow(1+PI/NB, k), hd = (2*PI*r/NB - STRUT*sqrt(2))/2) if (hd >= 1.4 && r + hd <= BASE_RMAX) [k, r, hd]];
+function base_r(k) = k == 0 ? BASE_R0 : base_r(k-1) * (1+PI/NB);   // repeated multiply, not pow(): pow() can round differently on Windows and Linux, and CI compares STL bytes
+BASE_RS = [for (k=[0:20]) let(r = base_r(k), hd = (2*PI*r/NB - STRUT*sqrt(2))/2) if (hd >= 1.4 && r + hd <= BASE_RMAX) [k, r, hd]];
 module base_holes() for (e=BASE_RS) let(k=e[0], r=e[1], hd=e[2])
   for (i=[0:NB-1]) rotate([0,0,(i + (k%2)/2)*360/NB]) translate([r,0,BASE_TOP-3]) linear_extrude(height=4) polygon([[-hd,0],[0,hd],[hd,0],[0,-hd]]);
 module cage() { difference(){ cage_solid(); lattice_holes(); bayonet_slots(); base_holes(); } detents(); }

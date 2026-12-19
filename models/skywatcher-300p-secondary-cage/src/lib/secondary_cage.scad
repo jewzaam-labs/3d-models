@@ -40,8 +40,9 @@ BR = R + TAPE;                         // bore radius
 Z0 = 63; ZT = 72; FL_R = 47.5;          // lid 63..72 full thickness (4 mm over the glass top; post top 72.3, hub 75)
 TAB_Z = 68;                             // screw tab 68..72 in a recess in N; N keeps 5 mm under it for the insert
 SPLIT = 45;                            // local frame turned by this: hinge at 135, screw at 315 (between the vanes)
-SC = (ZT-Z0)/2; G = 0.3; EF = 0.6; RELAX = 0.3;     // scarf half-offset (45 deg across the 9 mm lid), split gap, elephant-foot relief at the bed
+SC = (ZT-Z0)/2; G = 0.3; EF = 0.6; RELAX = 0.3;      // scarf half-offset (45 deg across the 9 mm lid), split gap, elephant-foot relief at the bed
 PIN_R = 43; KN_R = 4.5;                 // hinge at the perimeter; knuckle 9 dia leaves 2.5 mm wall round a 4.0 insert hole
+RELAX_Y0 = PIN_R-16;                    // extra split gap RELAX at the pin, ramping in from y = RELAX_Y0
 HM = (Z0+ZT)/2;                         // knuckle split
 KN = [[Z0, HM, 1], [HM+G, ZT, -1]];     // P below (M3 insert from the bed), N above (M3 x 8 from the top)
 LUG_A = [0, 120, 240]; LUG_Z = [Z0, 66]; LUG_R = 50.5; LUG_W = 10; LUG_CH = 0.8;   // lugs: full bearing face, 0.8 chamfers on the ends
@@ -55,10 +56,10 @@ module rrect(x0,x1,y0,y1,z0,z1,r=2) hull() for (x=[x0+r,x1-r], y=[y0+r,y1-r]) tr
 // split region of each half: 45 deg scarf (P laps over N), small relief at the bed against elephant foot
 module side_xz(sx) if (sx>0) xz([[SC+G/2+0.4,-100],[SC+G/2+0.4,Z0],[SC+G/2-0.3,Z0+0.3],[-SC+G/2,ZT],[-SC+G/2,200],[400,200],[400,-100]]);
                    else      xz([[SC-G/2-EF,-100],[SC-G/2-EF,Z0+EF],[-SC-G/2,ZT],[-SC-G/2,200],[-400,200],[-400,-100]]);
-// y < 0 (screw side): plain scarf. y > 0 (hinge side): each face sheared back by RELAX/2 * y/PIN_R (0 at y = 0, so no step)
+// up to y = RELAX_Y0: plain scarf. Beyond (toward the hinge): each face sheared back by RELAX/2 * (y-RELAX_Y0)/(PIN_R-RELAX_Y0) (0 at RELAX_Y0, so no step)
 module side(sx) {
-  intersection(){ side_xz(sx); translate([-500,-500,-500]) cube([1000,500,1000]); }
-  intersection(){ multmatrix([[1, sx*RELAX/2/PIN_R, 0, 0],[0,1,0,0],[0,0,1,0]]) side_xz(sx); translate([-500,0,-500]) cube([1000,500,1000]); } }
+  intersection(){ side_xz(sx); translate([-500,-500,-500]) cube([1000,500+RELAX_Y0,1000]); }
+  let(k = sx*RELAX/2/(PIN_R-RELAX_Y0)) intersection(){ multmatrix([[1, k, 0, -k*RELAX_Y0],[0,1,0,0],[0,0,1,0]]) side_xz(sx); translate([-500,RELAX_Y0,-500]) cube([1000,500,1000]); } }
 module knuckle_seg(k, g=0) translate([0,0,k[0]]) hull(){ translate([0,PIN_R,0]) cylinder(r=KN_R+g,h=k[1]-k[0],$fn=32);
   post_shape(k[2], k[1]-k[0], g); }                                               // knuckle blended into its own side
 module post_shape(sx, h, g=0) hull() for (y=[PIN_R-5, PIN_R-1.5]) translate([sx*(KN_R+G+2), y, 0]) cylinder(r=2+g, h=h, $fn=24);
@@ -66,12 +67,14 @@ module post_shape(sx, h, g=0) hull() for (y=[PIN_R-5, PIN_R-1.5]) translate([sx*
 module hinge_clear() translate([-KN_R-G, PIN_R, Z0-1]) cube([2*(KN_R+G), 50, 50]);
 // keep each half clear of the other half's knuckle by G; across the 0.3 knuckle gap the clearance closes at 45 deg onto
 // this half's own knuckle (no ledge)
+// the whole knuckle (round end and its blend to the post) is cleared, not just the round end, so nothing of this half
+// is left under or over the straight part of the other knuckle
 module other_knuckle_clear(sx) for (k=KN) if (k[2]!=sx) {
-  translate([0,PIN_R,0]) {
-    translate([0,0,k[0]]) cylinder(r=KN_R+G,h=k[1]-k[0],$fn=32);
-    if (k[1]<ZT) translate([0,0,k[1]-0.01]) cylinder(r1=KN_R+G,r2=KN_R,h=G+0.02,$fn=32); else translate([0,0,k[1]-0.01]) cylinder(r=KN_R+G,h=2,$fn=32);
-    if (k[0]>Z0) translate([0,0,k[0]-G-0.01]) cylinder(r1=KN_R,r2=KN_R+G,h=G+0.02,$fn=32); else translate([0,0,k[0]-2]) cylinder(r=KN_R+G,h=2.01,$fn=32); }
-  knuckle_seg(k, G); }
+  knuckle_seg(k, G);
+  if (k[1]<ZT) hull(){ knuckle_seg([k[1]-0.01, k[1], k[2]], G); knuckle_seg([k[1]+G, k[1]+G+0.01, k[2]], 0); }
+  else knuckle_seg([k[1]-0.01, k[1]+2, k[2]], G);
+  if (k[0]>Z0) hull(){ knuckle_seg([k[0]-G-0.01, k[0]-G, k[2]], 0); knuckle_seg([k[0], k[0]+0.01, k[2]], G); }
+  else knuckle_seg([k[0]-2, k[0]+0.01, k[2]], G); }
 // screw tab with TAB_CH chamfer round the underside
 module tab_shape(x0,x1,y0,y1,z0,z1) hull(){ rrect(x0+TAB_CH, x1-TAB_CH, y0+TAB_CH, y1-TAB_CH, z0, z0+TAB_CH, 2-TAB_CH); rrect(x0, x1, y0, y1, z0+TAB_CH, z1); }
 module clamp_half_local(sx) difference(){
@@ -160,7 +163,7 @@ module wedge(a0, a1, r0, r1, z0, z1) translate([0,0,z0]) rotate([0,0,a0]) rotate
 // test_p / test_n: hinge corner (with P's lug at local 75 deg) and screw corner of each half, cut out and joined into one
 // piece by closing the y span between them (same x-z section at both cuts, so the scarf runs straight through).
 TC_X = [-21, 19];
-TC_H = [PIN_R-16, 60];            // hinge corner, out past the rim (includes the lug)
+TC_H = [RELAX_Y0, 60];               // hinge corner, out past the rim (includes the lug)
 TC_T = [-60, -24];                // screw corner, from past the rim to the cut
 TC_GAP = TC_H[0] - TC_T[1];        // y removed between the corners
 module tc_box(y) translate([TC_X[0], y[0], 0]) cube([TC_X[1]-TC_X[0], y[1]-y[0], 200]);

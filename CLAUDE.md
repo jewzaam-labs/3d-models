@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Parametric OpenSCAD models for 3D printing (Bambu Lab X1 Carbon, enclosed: PLA, PETG, ASA, PC). Full rules: [docs/structure.md](docs/structure.md), OpenSCAD source: [docs/openscad.md](docs/openscad.md); CI: [docs/workflows.md](docs/workflows.md). Read it before adding or changing a model.
+Parametric OpenSCAD models for 3D printing (Bambu Lab X1 Carbon, enclosed: PLA, PETG, ASA, PC). Full rules: [docs/structure.md](docs/structure.md), OpenSCAD source: [docs/standards/openscad.md](docs/standards/openscad.md); CI: [docs/workflows.md](docs/workflows.md). Read it before adding or changing a model.
 
 ## Rules
 

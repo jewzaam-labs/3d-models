@@ -1,6 +1,6 @@
 # OpenSCAD conventions
 
-How models in this repo are written. Layout, naming and README rules are in [structure.md](structure.md); this file covers the `.scad` source itself.
+How models in this repo are written. Layout, naming and README rules are in [structure.md](../structure.md); this file covers the `.scad` source itself.
 
 OpenSCAD is a programming language and every model here is a functional part, not sculpture. Write it like code: named parameters, small modules, comments that give intent. Each rule is tagged by origin: **stated** (owner said it), **observed** (consistent in the owner's existing models), **proposed** (new, needs owner review).
 
@@ -9,7 +9,7 @@ OpenSCAD is a programming language and every model here is a functional part, no
 - Use the OpenSCAD nightly build, not the stable release. Stable is years old and renders complex geometry such as threads unusably slowly. *(stated)*
 - The pinned container image in the `Makefile` must therefore be a nightly. Pin by digest or dated build, never a rolling tag, so committed STLs stay reproducible; bump deliberately. *(decided)*
 - Do not reimplement what exists. Use maintained libraries for threads, chamfers and similar, and record which one and why in the model README `## Decisions`. *(stated)*
-- Library vs single file: libraries break the customizer on MakerWorld and Thingiverse. `parametric: yes` models are one self-contained `.scad` (see structure.md). If a library is needed there, inline the used parts with attribution and license. Other models may `use`/`include` libraries. *(stated, tension with reuse resolved as proposed)*
+- Library vs single file: libraries break the customizer on MakerWorld and Thingiverse. `parametric: yes` models are one self-contained `.scad` (see [structure.md](../structure.md)). If a library is needed there, inline the used parts with attribution and license. Other models may `use`/`include` libraries. *(stated, tension with reuse resolved as proposed)*
 
 ## File layout
 

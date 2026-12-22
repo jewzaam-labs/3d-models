@@ -15,7 +15,7 @@ Two printed parts: the saddle and a separate belt lock plate. The saddle covers 
 
 ## Constraints
 
-- Fits: Sigma 20mm f/1.4 Art focus ring, 80 mm over the ribs, 30 mm wide. Saddle is 21 mm wide.
+- Fits: Sigma 20mm f/1.4 Art focus ring, 80 mm over the ribs, 30 mm wide. Saddle is 22.8 mm wide.
 - Clearance: 24 mm free below the ring is the only hard limit. The saddle is 5.7 mm thick over the ring (flange radius 45.7 mm against 40 mm); the plate sits on the shoulders and its top is 13.0 mm above the ring surface at the apex. Rotate the saddle so the lock faces away from the plate.
 - Belt: open GT2, 6 mm wide, 2 mm pitch, teeth inward. Channel teeth are 140-tooth GT2 (pitch diameter 89.13 mm). Cut about 400 mm: the 360 mm path plus two tails of about 20 mm at the lock; trim the tails after tensioning.
 - EAF pulley: not modelled. GT2 20-tooth; centre distance about 92 mm, set by the EAF carrier slot.
@@ -33,6 +33,7 @@ Two printed parts: the saddle and a separate belt lock plate. The saddle covers 
 - **Partial wrap:** the belt tension is what holds the saddle on, so it does not wrap the whole ring. Span is `half_deg` each side of the apex, the ends ramp down to the ring over `ramp_deg`.
 - **Prior art read before this design:** the [Samyang 135mm EAF adapter](https://www.printables.com/model/56485-zwo-eaf-adapter-for-samyang-135mm-lens) uses a one-piece slight interference ring, a 2GT 308 mm x 6 mm belt and slides the EAF to tension; the [Canon 70-200 ring](https://www.printables.com/model/436283-ring-focus-belt-canon-70-200mm-f4) has no teeth and pins the ends of an open belt with a screw or pin to cut backlash; the [Ardufocus Sigma 70-300 mount](https://www.printables.com/model/130686-motor-focus-for-sigma-apo-70-300mm-lens-ardufocus-) glues an inverted GT2 belt to the ring and uses a belt coupler; the [GT2 belt coupler](https://www.thingiverse.com/thing:40710) joins two belt ends tooth to tooth in a tight tube and takes a hard pull. The belt lock follows the coupler idea (two ends meshed teeth to teeth) with tails for tensioning.
 - **Teeth under the belt:** the channel teeth stop the belt creeping along the saddle.
+- **Channel walls flare 45 degrees above the belt back:** printed with the saddle axis vertical, the upper guide wall would otherwise be a flat ledge over the channel. The walls are vertical up to the belt back (full guidance for the belt), then widen at 45 degrees so no overhang is steeper than 45 degrees and no supports are needed. The flare costs 0.9 mm of shoulder width, which is why the saddle is 22.8 mm wide (the insert pockets keep their 1.6 mm walls).
 - **Teeth offset half a pitch between the two halves of the saddle:** see Belt lock.
 - **Coarse ridges (1.5 mm pitch, 0.5 mm high):** the ring's own ribs are finer than a 0.4 mm nozzle can print. Ridges bite 0.2 mm into the rib peaks.
 - **Overlapping solids:** the body, shoulders and channel teeth are separate extrusions that overlap, so the STL is watertight (every edge shared by exactly two triangles, no degenerate triangles).
@@ -40,7 +41,7 @@ Two printed parts: the saddle and a separate belt lock plate. The saddle covers 
 ## Print
 
 - Material: PETG or ASA.
-- Orientation: both parts as modelled (saddle axis vertical).
+- Orientation: both parts as modelled (saddle axis vertical). No supports needed.
 - Layer height / walls / infill: 0.12 mm layers, 4 walls, 40% infill.
 - Hardware: 2x M3 heat-set insert (4 mm long, 4.0 mm pockets, 4.0 mm deep, 1.6 mm wall all round), 2x M3x10 screw, 2x M3 washer.
 - Notes: tune `ring_fit`, `ridge_h` and `lock_slot_w` in `src/lib/drive.scad`. `src/lib/assembly.scad` draws the belt, ring and EAF pulley for screenshots (`-D section=true` for the cut view, `-D explode=30` to lift the plate) and is not rendered.

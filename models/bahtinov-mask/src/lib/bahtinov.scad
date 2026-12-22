@@ -19,7 +19,7 @@ test_part = false;   // true: sleeve + one plain strip of plate, to check the se
 
 F = 1500; BF = 150; aperture = 150; obstr = 57.5; angle = 20;
 out_w = 6; in_w = 5; rim = 3; t = 2.4;
-sleeve_h = 18; rib_h = 3; rib_w = 2;
+sleeve_h = 12; rib_h = 3; rib_w = 2;
 seat_in_r = 26.25; skirt_cl = 0; skirt_wall = 2.5; skirt_d = 2;
 
 housing_r = obstr/2;

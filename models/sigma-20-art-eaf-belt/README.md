@@ -25,6 +25,7 @@ Two printed parts: the saddle and a separate belt lock plate. The saddle covers 
 - The plate (`lens_belt_lock`) is a separate part. Lay the belt in the saddle channel first, then fit the plate on the shoulders at the apex. Two M3x10 screws with washers (6 mm plate, 0.5 mm washer, about 3.5 mm into the insert) go into two M3 heat-set inserts (4 mm long) in the saddle shoulders, one either side of the slot. The screw holes are plain through holes, no head recess.
 - The plate has one slot in the middle (2.4 mm). The belt ends run under the plate from either side, turn 90 degrees up into the slot round rounded underside edges (radius 2 mm), and the tails stick out of the top. Turning up puts the two ends tooth to tooth.
 - There is no clamp screw. The slot is not a snug fit: the two meshed ends measure 2.2 mm and the printed slot comes out about 0.15 mm under the modelled width.
+- The plate underside is concave, the same radius as the shoulder tops, so it rests on the shoulders along its whole length.
 - To tension: pull the tails, trim them. Undo the two plate screws to remove the belt.
 - The channel teeth on the +y half of the saddle are shifted half a pitch from the -y half. Without that, mirror-image teeth would meet tooth to tooth in the slot instead of interlocking.
 
@@ -43,7 +44,7 @@ Two printed parts: the saddle and a separate belt lock plate. The saddle covers 
 ## Print
 
 - Material: PETG or ASA.
-- Orientation: both parts as modelled (saddle axis vertical). No supports needed.
+- Orientation: saddle as modelled (axis vertical). Plate lying on its top face (outer face down), underside up. No supports needed.
 - Layer height / walls / infill: 0.12 mm layers, 4 walls, 40% infill.
 - Hardware: 2x M3 heat-set insert (4 mm long, 4.0 mm pockets, 4.0 mm deep, centred on the shoulder top), 2x M3x10 screw, 2x M3 washer.
 - Notes: tune `ring_fit`, `ridge_h` and `lock_slot_w` in `src/lib/drive.scad`. `src/lib/assembly.scad` draws the belt, ring and EAF pulley for screenshots (`-D section=true` for the cut view, `-D explode=30` to lift the plate) and is not rendered.

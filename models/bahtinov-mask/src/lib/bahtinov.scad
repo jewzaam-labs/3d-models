@@ -2,7 +2,7 @@
 // Not rendered by itself: top-level files in src/ include this file and override the parameters below.
 // Pattern: grating period p = F / BF (BF 150, the same convention as Takagi's tri-Bahtinov calculator,
 //   https://satakagi.github.io/tribahtinovWebApps/Tri-Bahtinov_symmetric.html), slit = stem = p / 2.
-//   Upper half: slits vertical. Lower half split by a vertical stem: slits tilted +-angle from vertical.
+//   Upper half: slits vertical. Lower half split by a vertical stem: slits tilted +-angle from vertical, fanning outward toward the rim (/ on the left,  on the right), as on the reference masks.
 // Mount: sleeve seats on the secondary housing, plate floats above the corrector (same scheme as ../tri-bahtinov-mask).
 //
 // PRINT ORIENTATION: as modelled. Sky face on the bed (z = 0), sleeve points up. No supports.
@@ -33,16 +33,16 @@ R_big = 400;
 module ring(r0, r1) difference() { circle(r1); circle(r0); }
 module rounded(r) offset(r = r) offset(delta = -r) children();
 // slits along a line rotated by phi, centres at k*p
-module slits(phi) rotate(phi) for (k = [-ceil(R_big/p) : ceil(R_big/p)])
-    translate([-R_big, k*p - w/2]) square([2*R_big, w]);
+module slits(phi, c = 0) rotate(phi) for (k = [-ceil(R_big/p) : ceil(R_big/p)])
+    translate([-R_big, c + k*p - w/2]) square([2*R_big, w]);
 module box(x0, y0, x1, y1) translate([x0, y0]) square([x1 - x0, y1 - y0]);
 
 // three groups separated by solid stems: a horizontal stem and a vertical stem under it
-module group(phi, x0, y0, x1, y1) intersection() { ring(in_r, out_r); box(x0, y0, x1, y1); slits(phi); }
+module group(phi, x0, y0, x1, y1, c = 0) intersection() { ring(in_r, out_r); box(x0, y0, x1, y1); slits(phi, c); }
 module slots2d() rounded(w/2 - 0.01) {
     group(90,         -R_big,  stem/2, R_big, R_big);
-    group(90 + angle, -R_big, -R_big, -stem/2, -stem/2);
-    group(90 - angle,  stem/2, -R_big,  R_big, -stem/2);
+    group(90 - angle, -R_big, -R_big, -stem/2, -stem/2, p/2);
+    group(90 + angle,  stem/2, -R_big,  R_big, -stem/2, p/2);
 }
 
 module plate() linear_extrude(t) difference() { circle(r_ext); circle(seat_in_r); slots2d(); }

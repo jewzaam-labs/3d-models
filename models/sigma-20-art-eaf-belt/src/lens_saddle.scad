@@ -8,6 +8,8 @@ pulley, so belt tension presses the saddle onto the ring.
 
 Belt lock (apex): a separate plate (lens_belt_lock.scad) bolts onto the two seats with M3 screws into
 heat-set inserts. The belt lies in the channel first, then the plate goes on. See that file.
+The channel teeth on the +y half are shifted half a pitch from the -y half so the two belt ends
+interlock in the plate slot.
 
 Units mm. Frame: lens axis = z, saddle apex on +x (radial = x, tangent = y), EAF on -x, z=0 is one
 saddle face. Print as modelled (axis vertical). Hardware: 2x M3 heat-set insert (4.2 mm pockets).
@@ -37,42 +39,48 @@ module _body() {
     linear_extrude(height = pad_w()) polygon(concat(inner, outer));
 }
 
-// shoulders: belt guides either side of the channel
+// shoulders: belt guides either side of the channel, outside edges chamfered in steps
 module _shoulders() {
-    outer = [for (a = [-H : step : H]) [shoulder_r(a) * cos(a), shoulder_r(a) * sin(a)]];
+    n = 4;
+    c = edge_chamfer();
+    sw = shoulder_w() + 0.05;
     inner = [for (a = [H : -step : -H]) let(r = body_r(a) - 0.5) [r * cos(a), r * sin(a)]];
-    for (z = [0, pad_w() - shoulder_w() - 0.05])
-        translate([0, 0, z]) linear_extrude(height = shoulder_w() + 0.05) polygon(concat(outer, inner));
+    for (side = [0, 1], i = [0 : n - 1]) {
+        dr = c * (1 - (i + 1) / n);                      // radial setback, smaller away from the face
+        outer = [for (a = [-H : step : H]) let(r = max(shoulder_r(a) - dr, body_r(a) + 0.1)) [r * cos(a), r * sin(a)]];
+        z0 = side == 0 ? i * c / n : pad_w() - (i + 1) * c / n;
+        h = c / n;
+        translate([0, 0, z0]) linear_extrude(height = h + 0.02) polygon(concat(outer, inner));
+    }
+    // shoulder core between the chamfer steps and the channel
+    outer_full = [for (a = [-H : step : H]) let(r = max(shoulder_r(a) - 0, body_r(a) + 0.1)) [r * cos(a), r * sin(a)]];
+    for (z = [c, pad_w() - sw])
+        translate([0, 0, z]) linear_extrude(height = sw - c) polygon(concat(outer_full, inner));
 }
 
-// teeth in the channel, over the flat-radius part of the saddle
+// teeth in the channel. The right half is shifted half a pitch so that, when both belt ends turn
+// up into the lock slot, one end's teeth fall between the other end's teeth.
 module _teeth() {
     r0 = root_r() - 0.3;
     r1 = tip_r();
-    k = floor((H - ramp_deg()) / tooth_a);
-    for (i = [-k : k - 1])
-        rotate(tooth_a * (i + 0.5))
+    k = floor((H - ramp_deg()) / tooth_a) - 1;
+    for (i = [0 : k - 1], side = [-1, 1])
+        rotate(side < 0 ? -tooth_a * (i + 0.5) : tooth_a * (i + 1))
             translate([0, 0, shoulder_w() - 0.05]) linear_extrude(height = channel_w() + 0.1)
                 polygon([[r0, -0.65], [r1, -0.45], [r1, 0.45], [r0, 0.65]]);
 }
 
-// raised seats either side of the channel for the belt lock plate, with insert pockets
-module _seats() {
-    for (z = [0, pad_w() - shoulder_w() - 0.05])
-        translate([flange_r() - 1, -lock_t() / 2, z]) cube([seat_r() - flange_r() + 1, lock_t(), shoulder_w() + 0.05]);
-}
-
+// heat-set insert pockets for the plate screws sit in the shoulders at the apex
 module part_saddle() {
     difference() {
         union() {
             _body();
             _shoulders();
             _teeth();
-            _seats();
         }
         // cut: heat-set insert pockets for the two plate screws, one each side of the channel
         for (m = [-1, 1]) color("red")
-            translate([seat_r() - insert_h(), 0, zc + m * lock_screw_z()]) rotate([0, 90, 0])
+            translate([flange_r() - insert_h(), 0, zc + m * lock_screw_z()]) rotate([0, 90, 0])
                 cylinder(d = insert_d(), h = insert_h() + 1);
     }
 }

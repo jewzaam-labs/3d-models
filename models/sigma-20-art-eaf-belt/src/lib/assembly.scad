@@ -1,4 +1,5 @@
 // Screenshot assembly only (not a render target): saddle, ring, EAF pulley reference and belt.
+$fn = 120;
 use <drive.scad>
 use <../lens_saddle.scad>
 use <../lens_belt_lock.scad>
@@ -32,7 +33,7 @@ module belt_lock_ends() {
             // along the channel under the bridge, tooth side down
             translate([belt_back_r() - belt_t(), m < 0 ? -12 : 0.05]) square([belt_t(), 11.95]);
             // up the slot, tail out of the top
-            translate([belt_back_r() - belt_t(), m < 0 ? -1.15 : 0.05]) square([lock_top_r() + 12 - belt_back_r() + belt_t(), 1.1]);
+            translate([belt_back_r() - belt_t(), m < 0 ? -1.15 : 0.05]) square([flange_r() + lock_thick() + 12 - belt_back_r() + belt_t(), 1.1]);
         }
 }
 

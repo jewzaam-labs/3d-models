@@ -21,7 +21,7 @@ function ridge_pitch() = 1.5;     // coarse enough to print (the ring's own ribs
 function ridge_h()     = 0.5;     // ridge tips sit 0.2 inside the ring peaks and bite in
 
 // ---- saddle
-function pad_w()       = 20;      // axial width of the saddle
+function pad_w()       = 21;      // axial width; shoulders 7.2 mm = 4 mm insert pocket + 1.6 mm wall each side
 function shoulder_w()  = (pad_w() - channel_w()) / 2;
 function half_deg()    = 70;      // saddle half angle from the apex
 function ramp_deg()    = 20;      // end ramp, belt rides down to the ring over this angle
@@ -30,7 +30,7 @@ function ramp_deg()    = 20;      // end ramp, belt rides down to the ring over 
 function tip_r()       = tip_d(lens_teeth()) / 2;
 function root_r()      = root_d(lens_teeth()) / 2;
 function belt_back_r() = tip_r() + belt_t() - tooth_h();
-function flange_r()    = belt_back_r() + 0.9;
+function flange_r()    = belt_back_r() + 1.1;      // also sets the insert wall under the pocket
 function bore_r()      = ring_r() + ring_fit();
 function end_r()       = bore_r() + 1.0;           // saddle thickness at the ramp tips
 
@@ -49,10 +49,10 @@ function shoulder_r(t) = end_r() + (flange_r() - end_r()) * ramp_f(t);
 function lock_slot_w() = 2.1;     // two GT2 ends meshed teeth to teeth (about 2.0) plus clearance
 function lock_lip_r()  = 2;       // rounding of the plate underside edges the belt bends around
 function lock_t()      = 18;      // plate length along the tangent
-function lock_thick()  = 7;       // plate thickness above the shoulders
+function lock_thick()  = 6;       // plate thickness: 6 + 0.5 washer + 3.5 thread = M3x10
 function lock_chamfer()= 0.8;     // outside edges of the plate
 function lock_screw_z()= channel_w() / 2 + shoulder_w() / 2;   // plate screw offset from the centre
 function m3_clear()    = 3.2;
-function insert_d()    = 4.2;     // M3 heat-set insert pocket (4 mm long insert)
-function insert_h()    = 4.2;
+function insert_d()    = 4.0;     // M3 heat-set insert pocket, exact: the insert melts in, no clearance
+function insert_h()    = 4.0;     // 4 mm long insert
 function edge_chamfer()= 0.6;     // saddle shoulder outside edges

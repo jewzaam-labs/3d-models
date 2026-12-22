@@ -39,23 +39,30 @@ module _body() {
     linear_extrude(height = pad_w()) polygon(concat(inner, outer));
 }
 
-// shoulders: belt guides either side of the channel, outside edges chamfered in steps
-module _shoulders() {
-    n = 4;
-    c = edge_chamfer();
+// one shoulder as a swept polyhedron: a cross-section (radial r, axial z) is swept along the arc.
+// The outer axial face (z = zface) has a 45 degree chamfer along the whole arc, ramp ends included.
+// side = 0: shoulder at z 0..sw with the chamfer on z = 0; side = 1: mirror at z pad_w - sw..pad_w.
+module _shoulder(side) {
     sw = shoulder_w() + 0.05;
-    inner = [for (a = [H : -step : -H]) let(r = body_r(a) - 0.5) [r * cos(a), r * sin(a)]];
-    for (side = [0, 1], i = [0 : n - 1]) {
-        dr = c * (1 - (i + 1) / n);                      // radial setback, smaller away from the face
-        outer = [for (a = [-H : step : H]) let(r = max(shoulder_r(a) - dr, body_r(a) + 0.1)) [r * cos(a), r * sin(a)]];
-        z0 = side == 0 ? i * c / n : pad_w() - (i + 1) * c / n;
-        h = c / n;
-        translate([0, 0, z0]) linear_extrude(height = h + 0.02) polygon(concat(outer, inner));
-    }
-    // shoulder core between the chamfer steps and the channel
-    outer_full = [for (a = [-H : step : H]) let(r = max(shoulder_r(a) - 0, body_r(a) + 0.1)) [r * cos(a), r * sin(a)]];
-    for (z = [c, pad_w() - sw])
-        translate([0, 0, z]) linear_extrude(height = sw - c) polygon(concat(outer_full, inner));
+    angles = [for (a = [-H : 0.5 : H]) a];
+    na = len(angles);
+    function sect(a) =
+        let(ri = body_r(a) - 0.5,
+            ro = max(shoulder_r(a), body_r(a) + 0.1),
+            c = min(edge_chamfer(), ro - ri - 0.2))
+        [[ri, 0], [ro - c, 0], [ro, c], [ro, sw], [ri, sw]];
+    m = 5;
+    pts = [for (a = angles) for (q = sect(a)) [q[0] * cos(a), q[0] * sin(a), side == 0 ? q[1] : pad_w() - q[1]]];
+    quads = [for (i = [0 : na - 2], j = [0 : m - 1])
+                [i * m + j, i * m + (j + 1) % m, (i + 1) * m + (j + 1) % m, (i + 1) * m + j]];
+    caps = [[for (j = [m - 1 : -1 : 0]) j], [for (j = [0 : m - 1]) (na - 1) * m + j]];
+    faces = side == 0 ? concat(quads, caps) : [for (f = concat(quads, caps)) [for (k = [len(f) - 1 : -1 : 0]) f[k]]];
+    polyhedron(points = pts, faces = faces, convexity = 6);
+}
+
+module _shoulders() {
+    _shoulder(0);
+    _shoulder(1);
 }
 
 // teeth in the channel. The right half is shifted half a pitch so that, when both belt ends turn

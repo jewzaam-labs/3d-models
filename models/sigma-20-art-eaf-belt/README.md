@@ -16,7 +16,7 @@ Two printed parts: the saddle and a separate belt lock plate. The saddle covers 
 ## Constraints
 
 - Fits: Sigma 20mm f/1.4 Art focus ring, 80 mm over the ribs, 30 mm wide. Saddle is 21 mm wide.
-- Clearance: 24 mm free below the ring is the only hard limit. The saddle is 5.7 mm thick over the ring (flange radius 45.7 mm against 40 mm); the plate sits on the shoulders and its top is 13.2 mm above the ring surface at the apex. Rotate the saddle so the lock faces away from the plate.
+- Clearance: 24 mm free below the ring is the only hard limit. The saddle is 5.7 mm thick over the ring (flange radius 45.7 mm against 40 mm); the plate sits on the shoulders and its top is 13.0 mm above the ring surface at the apex. Rotate the saddle so the lock faces away from the plate.
 - Belt: open GT2, 6 mm wide, 2 mm pitch, teeth inward. Channel teeth are 140-tooth GT2 (pitch diameter 89.13 mm). Cut about 400 mm: the 360 mm path plus two tails of about 20 mm at the lock; trim the tails after tensioning.
 - EAF pulley: not modelled. GT2 20-tooth; centre distance about 92 mm, set by the EAF carrier slot.
 

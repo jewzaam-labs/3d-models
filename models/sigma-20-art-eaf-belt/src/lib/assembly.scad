@@ -1,6 +1,7 @@
 // Screenshot assembly only (not a render target): saddle, ring, EAF pulley reference and belt.
 use <drive.scad>
 use <../lens_saddle.scad>
+use <../lens_belt_lock.scad>
 
 eaf_c = 92;                       // centre distance saddle axis to EAF axis
 re = pitch_d(20) / 2;             // EAF pulley pitch radius
@@ -35,6 +36,7 @@ module belt_lock_ends() {
         }
 }
 
+explode = 0;        // -D explode=30 lifts the belt lock plate off the saddle
 section = false;   // -D section=true cuts the view at the belt centre line
 
 module assembly() {
@@ -43,6 +45,7 @@ module assembly() {
     color("steelblue") part_saddle();
     color("limegreen") translate([0, 0, shoulder_w()]) linear_extrude(height = belt_w() + 0.3) belt_2d();
     belt_lock_ends();
+    color("orange") translate([explode, 0, 0]) part_belt_lock();
     color("silver") translate([-eaf_c, 0, 0]) cylinder(d = 2 * re, h = pad_w(), $fn = 60);
 }
 

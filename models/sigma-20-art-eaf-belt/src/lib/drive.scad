@@ -21,7 +21,7 @@ function ridge_pitch() = 1.5;     // coarse enough to print (the ring's own ribs
 function ridge_h()     = 0.5;     // ridge tips sit 0.2 inside the ring peaks and bite in
 
 // ---- saddle
-function pad_w()       = 16;      // axial width of the saddle
+function pad_w()       = 20;      // axial width of the saddle
 function shoulder_w()  = (pad_w() - channel_w()) / 2;
 function half_deg()    = 70;      // saddle half angle from the apex
 function ramp_deg()    = 20;      // end ramp, belt rides down to the ring over this angle
@@ -40,18 +40,23 @@ function ramp_f(t) = let(a = abs(t), s = half_deg() - ramp_deg())
 function body_r(t)     = end_r() + (root_r() - end_r()) * ramp_f(t);
 function shoulder_r(t) = end_r() + (flange_r() - end_r()) * ramp_f(t);
 
-// ---- belt lock at the apex
-// A bridge over the channel with one slot in the middle. Both belt ends run under the bridge
-// from either side, turn 90 degrees outward into the slot (teeth to teeth, so they interlock),
-// and the tails stick out of the top. One set screw pins the tails. Pull the tails to tension,
-// then tighten the screw.
+// ---- belt lock at the apex: a separate plate that bolts onto the saddle
+// The plate covers the channel and has one slot in the middle. Both belt ends run under the plate
+// from either side, turn 90 degrees outward into the slot (teeth to teeth, so they interlock) and
+// the tails stick out of the top. One set screw pins the tails. Pull the tails to tension, then
+// tighten the screw. Two M3 screws hold the plate to the saddle (heat-set inserts in the saddle).
 function lock_slot_w() = 2.4;     // two belt ends meshed teeth to teeth, plus clearance
-function lock_lip_r()  = 2;       // rounding of the bridge edges the belt bends around
-function lock_t()      = 18;      // bridge length along the tangent
-function lock_w()      = 14;      // bridge width along the axis
-function lock_floor_r()= belt_back_r() + 0.25;   // underside of the bridge
-function lock_top_r()  = belt_back_r() + 11;
-function set_screw_r() = belt_back_r() + 6;      // radius of the set screw axis
+function lock_lip_r()  = 2;       // rounding of the plate edges the belt bends around
+function lock_t()      = 18;      // plate length along the tangent
+function lock_floor_r()= belt_back_r() + 0.25;   // underside of the plate rib over the belt
+function seat_r()      = flange_r() + 1.8;       // saddle seat the plate body rests on
+function lock_top_r()  = seat_r() + 8;
+function lock_screw_z()= channel_w() / 2 + shoulder_w() / 2;   // plate screw offset from the centre
+function set_screw_r() = seat_r() + 4;           // radius of the set screw axis
 function m3_nut_d()    = 6.4;     // across corners
 function m3_nut_h()    = 2.6;
 function m3_clear()    = 3.2;
+function m3_head_d()   = 6.2;
+function m3_head_h()   = 3.2;
+function insert_d()    = 4.2;     // M3 heat-set insert pocket
+function insert_h()    = 5;

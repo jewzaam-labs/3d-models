@@ -40,23 +40,19 @@ function ramp_f(t) = let(a = abs(t), s = half_deg() - ramp_deg())
 function body_r(t)     = end_r() + (root_r() - end_r()) * ramp_f(t);
 function shoulder_r(t) = end_r() + (flange_r() - end_r()) * ramp_f(t);
 
-// ---- belt lock at the apex: a separate plate that bolts onto the saddle
-// The plate covers the channel and has one slot in the middle. Both belt ends run under the plate
+// ---- belt lock plate at the apex
+// A separate plate over the channel with one slot in the middle. Both belt ends run under the plate
 // from either side, turn 90 degrees outward into the slot (teeth to teeth, so they interlock) and
-// the tails stick out of the top. One set screw pins the tails. Pull the tails to tension, then
-// tighten the screw. Two M3 screws hold the plate to the saddle (heat-set inserts in the saddle).
-function lock_slot_w() = 2.4;     // two belt ends meshed teeth to teeth, plus clearance
-function lock_lip_r()  = 2;       // rounding of the plate edges the belt bends around
+// the tails stick out of the top. No clamp screw: the slot is a tight fit for the interlocked ends.
+// Pull the tails to tension, trim them. Two M3 screws with washers hold the plate to the saddle
+// (heat-set inserts in the shoulders).
+function lock_slot_w() = 2.1;     // two GT2 ends meshed teeth to teeth (about 2.0) plus clearance
+function lock_lip_r()  = 2;       // rounding of the plate underside edges the belt bends around
 function lock_t()      = 18;      // plate length along the tangent
-function lock_floor_r()= belt_back_r() + 0.25;   // underside of the plate rib over the belt
-function seat_r()      = flange_r() + 1.8;       // saddle seat the plate body rests on
-function lock_top_r()  = seat_r() + 8;
+function lock_thick()  = 7;       // plate thickness above the shoulders
+function lock_chamfer()= 0.8;     // outside edges of the plate
 function lock_screw_z()= channel_w() / 2 + shoulder_w() / 2;   // plate screw offset from the centre
-function set_screw_r() = seat_r() + 4;           // radius of the set screw axis
-function m3_nut_d()    = 6.4;     // across corners
-function m3_nut_h()    = 2.6;
 function m3_clear()    = 3.2;
-function m3_head_d()   = 6.2;
-function m3_head_h()   = 3.2;
-function insert_d()    = 4.2;     // M3 heat-set insert pocket
-function insert_h()    = 5;
+function insert_d()    = 4.2;     // M3 heat-set insert pocket (4 mm long insert)
+function insert_h()    = 4.2;
+function edge_chamfer()= 0.6;     // saddle shoulder outside edges

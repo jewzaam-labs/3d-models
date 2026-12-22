@@ -41,7 +41,7 @@ module _body() {
 
 // one shoulder as a swept polyhedron: a cross-section (radial r, axial z) is swept along the arc.
 // The outer axial face has a 45 degree chamfer along the whole arc, ramp ends included. The channel
-// side face is vertical up to the belt back, then flares 45 degrees so the printed upper guide wall
+// side face is vertical only up to the tooth tips (a short bridge over each tooth gap), then flares 45 degrees so the printed upper guide wall
 // does not overhang more than 45 degrees (no supports).
 // side = 0: shoulder at z 0..sw with the chamfer on z = 0; side = 1: mirror at z pad_w - sw..pad_w.
 module _shoulder(side) {

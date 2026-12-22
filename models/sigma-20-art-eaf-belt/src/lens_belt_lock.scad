@@ -48,17 +48,23 @@ module _plate_2d() {
 }
 module _slot_2d() { translate([-drop - 1, -lock_slot_w() / 2]) square([lock_thick() + drop + 2, lock_slot_w()]); }
 
-// slot plus the rounded underside edges, as (plate - rounded plate) near the slot. The rounding is
-// an offset opening of the plate section minus the slot, so it is a true tangent arc of radius
-// lock_lip_r on the curved underside and the slot wall.
+// 2D plate material without the slot
+module _plate_material_2d() { difference() { _plate_2d(); _slot_2d(); } }
+
+// slot plus the rounded UNDERSIDE edges only. The lips are (plate material - its offset opening)
+// inside a box that covers just the underside, so the slot's top edges stay square. The opening
+// rounds the convex corners where the curved underside meets the slot wall, tangent to both.
 module _slot_cut_2d() {
     s = lock_slot_w();
     f = lock_lip_r();
-    intersection() {
-        translate([-drop - 2, -(s / 2 + f + 1)]) square([lock_thick() + drop + 4, s + 2 * f + 2]);
-        difference() {
-            union() { _plate_2d(); _slot_2d(); }
-            offset(r = f) offset(delta = -f) difference() { _plate_2d(); _slot_2d(); }
+    union() {
+        _slot_2d();
+        intersection() {
+            translate([-drop - 2, -(s / 2 + f + 1)]) square([drop + 2 + f + 1, s + 2 * f + 2]);
+            difference() {
+                _plate_material_2d();
+                offset(r = f) offset(delta = -f) _plate_material_2d();
+            }
         }
     }
 }

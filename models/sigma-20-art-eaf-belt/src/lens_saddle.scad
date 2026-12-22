@@ -40,20 +40,19 @@ module _body() {
 }
 
 // one shoulder as a swept polyhedron: a cross-section (radial r, axial z) is swept along the arc.
-// The outer axial face has a 45 degree chamfer along the whole arc, ramp ends included. The channel
-// side face is vertical only up to the tooth tips (a short bridge over each tooth gap), then flares 45 degrees so the printed upper guide wall
-// does not overhang more than 45 degrees (no supports).
-// side = 0: shoulder at z 0..sw with the chamfer on z = 0; side = 1: mirror at z pad_w - sw..pad_w.
+// Outer axial face: 45 degree chamfer. Channel face: vertical up to the tooth tips tip_at(a), then a
+// 45 degree flare out to the shoulder top shoulder_r(a). All three radii come from the same ramp, so
+// nothing is built from separately fitted parts. The inner radius is constant and always inside
+// the body.
+// side = 0: shoulder at z 0..sw with the chamfer on z = 0; side = 1: mirror at the other end.
 module _shoulder(side) {
     sw = shoulder_w() + 0.05;
+    ri = bore_r() + 0.4;
     angles = [for (a = [-H : 0.5 : H]) a];
     na = len(angles);
     function sect(a) =
-        let(ri = body_r(a) - 0.5,
-            ro = max(shoulder_r(a), body_r(a) + 0.1),
-            c = min(edge_chamfer(), ro - ri - 0.2))
-        let(rv = min(guide_vert_r(), ro - 0.05))       // vertical guide wall up to rv, then 45 degree flare
-        [[ri, 0], [ro - c, 0], [ro, c], [ro, sw - (ro - rv)], [rv, sw], [ri, sw]];
+        let(ro = shoulder_r(a), tp = tip_at(a), c = min(edge_chamfer(), ro - ri - 0.3))
+        [[ri, 0], [ro - c, 0], [ro, c], [ro, sw - (ro - tp)], [tp, sw], [ri, sw]];
     m = 6;
     pts = [for (a = angles) for (q = sect(a)) [q[0] * cos(a), q[0] * sin(a), side == 0 ? q[1] : pad_w() - q[1]]];
     quads = [for (i = [0 : na - 2], j = [0 : m - 1])
@@ -68,16 +67,20 @@ module _shoulders() {
     _shoulder(1);
 }
 
-// teeth in the channel. The right half is shifted half a pitch so that, when both belt ends turn
-// up into the lock slot, one end's teeth fall between the other end's teeth.
+// Teeth in the channel. The right half is shifted half a pitch so that, when both belt ends turn
+// up into the lock slot, one end's teeth fall between the other end's teeth. On the end ramps the
+// teeth follow the ramp and get shallower, down to tooth_min_h. Each tooth tip sits at the lower of
+// the tip heights at its two edges, so it never pokes above the flare start.
 module _teeth() {
-    r0 = root_r() - 0.3;
-    r1 = tip_r();
-    k = floor((H - ramp_deg()) / tooth_a) - 1;
-    for (i = [0 : k - 1], side = [-1, 1])
-        rotate(side < 0 ? -tooth_a * (i + 0.5) : tooth_a * (i + 1))
-            translate([0, 0, shoulder_w() - 0.05]) linear_extrude(height = channel_w() + 0.1)
+    for (side = [-1, 1], i = [0 : 200]) {
+        a = side < 0 ? -tooth_a * (i + 0.5) : tooth_a * (i + 1);
+        edge = abs(a) + 0.6;                                        // angular half width of a tooth, rounded up
+        r1 = tip_at(edge);
+        r0 = body_r(edge) - 0.3;                                    // sunk into the body
+        if (abs(a) + 0.6 < H && r1 - body_r(abs(a) - 0.6) >= tooth_min_h())
+            rotate(a) translate([0, 0, shoulder_w() - 0.05]) linear_extrude(height = channel_w() + 0.1)
                 polygon([[r0, -0.65], [r1, -0.45], [r1, 0.45], [r0, 0.65]]);
+    }
 }
 
 // heat-set insert pockets for the plate screws sit in the shoulders at the apex

@@ -1,0 +1,29 @@
+---
+title: Bahtinov Mask
+summary: Floating plain Bahtinov focus mask for the Celestron C6 SCT that clears the dew heater ring.
+category: Camera
+tags: [bahtinov, telescope, celestron, sct, c6, focus]
+status: draft
+parametric: no
+---
+
+# Bahtinov Mask
+
+![cover](images/cover.png)
+
+A plain Bahtinov focus mask for the front of a Celestron C6, generated from the focal length and aperture. A short sleeve in the centre seats on the secondary housing, so the plate floats above the corrector and clears the dew heater ring and its cable clips. Same mount as the [tri-Bahtinov mask](../tri-bahtinov-mask/README.md); the pattern is the classic three-group Bahtinov.
+
+## Constraints
+
+- Pattern: period p = F / 150 = 10 mm, slit = stem = p / 2 = 5 mm (same convention as the tri-Bahtinov calculator by Takagi, [calculator](https://satakagi.github.io/tribahtinovWebApps/Tri-Bahtinov_symmetric.html)). Upper half slits vertical, lower half split by a vertical stem, slits tilted +-20 degrees. Slit ends are rounded.
+- C6: aperture 150 mm, F 1500 mm ([Celestron](https://www.celestron.com/products/c6-optical-tube-assembly-cg-5-dovetail)), secondary housing 57.5 mm (seat radius 28.75 mm, from an existing C6 mask). Checked by eye against the Printables C6 mask ([843358](https://www.printables.com/model/843358-bahtinov-focus-mask-celestron-6-sct)): its centre hole is about 0.36 of the outer diameter, ours 57.5 / 156 = 0.37. No dimensions were taken from that model.
+- Housing height above the corrector is unknown: `sleeve_h` 20 keeps the plate at least 20 mm above the corrector if the secondary is short. Measure it and set `sleeve_h`.
+- Support ribs (2 mm wide, 3 mm deep) run only under solid stems and rings, never under a slit.
+
+## Print
+
+- Material: PETG or PLA.
+- Orientation: sky face on the bed, sleeve and ribs pointing up.
+- Layer height / walls / infill: 0.2 mm layers, 2 walls, 15 % infill suggested, not yet printed (plate 2.4 mm).
+- Supports: none.
+- Notes: mask is 156 mm across. Print `fittest_c6` first to check the seat on the secondary housing.

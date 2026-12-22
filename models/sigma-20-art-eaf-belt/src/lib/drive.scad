@@ -30,7 +30,7 @@ function ramp_deg()    = 20;      // end ramp, belt rides down to the ring over 
 function tip_r()       = tip_d(lens_teeth()) / 2;
 function root_r()      = root_d(lens_teeth()) / 2;
 function belt_back_r() = tip_r() + belt_t() - tooth_h();
-function flange_r()    = belt_back_r() + 1.1;      // also sets the insert wall under the pocket
+function flange_r()    = belt_back_r() + 0.9;
 function bore_r()      = ring_r() + ring_fit();
 function end_r()       = bore_r() + 1.0;           // saddle thickness at the ramp tips
 

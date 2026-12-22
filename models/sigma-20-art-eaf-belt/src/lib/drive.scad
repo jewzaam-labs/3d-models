@@ -34,11 +34,17 @@ function flange_r()    = belt_back_r() + 0.9;
 function bore_r()      = ring_r() + ring_fit();
 function end_r()       = bore_r() + 1.0;           // saddle thickness at the ramp tips
 
-// linear ramp 1 -> 0 between (half - ramp) and half
+// Every outer surface (channel floor, tooth tips, shoulder top) follows ONE ramp factor, so at the
+// saddle ends the teeth get shallower, the shoulders lower and the flare smaller together. The
+// flare stays 45 degrees because its width is the same radial difference (shoulder top - tooth tip).
+// ramp factor: 1 on the full part, linearly down to ramp_min at the saddle end
+function ramp_min()    = 0.1;
 function ramp_f(t) = let(a = abs(t), s = half_deg() - ramp_deg())
-    a <= s ? 1 : a >= half_deg() ? 0 : (half_deg() - a) / ramp_deg();
-function body_r(t)     = end_r() + (root_r() - end_r()) * ramp_f(t);
-function shoulder_r(t) = end_r() + (flange_r() - end_r()) * ramp_f(t);
+    a <= s ? 1 : ramp_min() + (1 - ramp_min()) * (half_deg() - min(a, half_deg())) / ramp_deg();
+function body_r(t)     = end_r() + (root_r() - end_r()) * ramp_f(t);      // channel floor
+function tip_at(t)     = end_r() + (tip_r() - end_r()) * ramp_f(t);       // tooth tips, flare start
+function shoulder_r(t) = end_r() + (flange_r() - end_r()) * ramp_f(t);    // shoulder top
+function tooth_min_h() = 0.3;     // teeth stop where they would be shallower than this
 
 // ---- belt lock plate at the apex
 // A separate plate over the channel with one slot in the middle. Both belt ends run under the plate
@@ -53,9 +59,8 @@ function lock_thick()  = 6;       // plate thickness: 6 + 0.5 washer + 3.5 threa
 function lock_chamfer()= 0.8;     // outside edges of the plate
 // plate screw offset from the centre: the insert pocket is centred on the flat top of the shoulder,
 // between the outside chamfer and where the 45 degree flare starts
-function lock_screw_z()= pad_w() / 2 - (edge_chamfer() + shoulder_w() - (flange_r() - guide_vert_r())) / 2;
+function lock_screw_z()= pad_w() / 2 - (edge_chamfer() + shoulder_w() - (flange_r() - tip_r())) / 2;
 function m3_clear()    = 3.2;
 function insert_d()    = 4.0;     // M3 heat-set insert pocket, exact: the insert melts in, no clearance
 function insert_h()    = 4.0;     // 4 mm long insert
-function guide_vert_r()= tip_r();   // channel walls are vertical only up to the tooth tips (short bridge over each gap), then flare 45 degrees
 function edge_chamfer()= 0.6;     // saddle shoulder outside edges

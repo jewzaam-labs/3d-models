@@ -11,18 +11,18 @@ parametric: no
 
 ![cover](images/cover.png)
 
-Two printed parts: the saddle and a separate belt lock plate. The saddle covers about 140 degrees of the focus ring, has coarse ridges on the lens side, a GT2 toothed channel on the outside, chamfered outside edges and two insert pockets at the apex for the plate. An open GT2 6 mm belt lies in the channel and runs to the EAF pulley (not part of this model). Belt tension, set only by sliding the EAF, presses the saddle onto the ring.
+Two printed parts: the saddle and a separate belt lock plate. The saddle covers about 140 degrees of the focus ring, has coarse ridges on the lens side, a GT2 toothed channel on the outside, a 45 degree chamfer along the outside edges of both shoulders and two insert pockets at the apex for the plate. An open GT2 6 mm belt lies in the channel and runs to the EAF pulley (not part of this model). Belt tension, set only by sliding the EAF, presses the saddle onto the ring.
 
 ## Constraints
 
-- Fits: Sigma 20mm f/1.4 Art focus ring, 80 mm over the ribs, 30 mm wide. Saddle is 20 mm wide.
-- Clearance: 24 mm free below the ring is the only hard limit. The saddle is 5.7 mm thick over the ring (flange radius 45.7 mm against 40 mm); the plate sits on the shoulders and its top is 12.7 mm above the ring surface at the apex. Rotate the saddle so the lock faces away from the plate.
+- Fits: Sigma 20mm f/1.4 Art focus ring, 80 mm over the ribs, 30 mm wide. Saddle is 21 mm wide.
+- Clearance: 24 mm free below the ring is the only hard limit. The saddle is 5.7 mm thick over the ring (flange radius 45.7 mm against 40 mm); the plate sits on the shoulders and its top is 13.2 mm above the ring surface at the apex. Rotate the saddle so the lock faces away from the plate.
 - Belt: open GT2, 6 mm wide, 2 mm pitch, teeth inward. Channel teeth are 140-tooth GT2 (pitch diameter 89.13 mm). Cut about 400 mm: the 360 mm path plus two tails of about 20 mm at the lock; trim the tails after tensioning.
 - EAF pulley: not modelled. GT2 20-tooth; centre distance about 92 mm, set by the EAF carrier slot.
 
 ## Belt lock
 
-- The plate (`lens_belt_lock`) is a separate part. Lay the belt in the saddle channel first, then fit the plate on the shoulders at the apex. Two M3x10 screws with washers go into two M3 heat-set inserts (4 mm long) in the saddle shoulders, one either side of the slot. The screw holes are plain through holes, no head recess.
+- The plate (`lens_belt_lock`) is a separate part. Lay the belt in the saddle channel first, then fit the plate on the shoulders at the apex. Two M3x10 screws with washers (6 mm plate, 0.5 mm washer, about 3.5 mm into the insert) go into two M3 heat-set inserts (4 mm long) in the saddle shoulders, one either side of the slot. The screw holes are plain through holes, no head recess.
 - The plate has one slot in the middle (2.1 mm). The belt ends run under the plate from either side, turn 90 degrees up into the slot round rounded underside edges (radius 2 mm), and the tails stick out of the top. Turning up puts the two ends tooth to tooth.
 - There is no clamp screw. The slot is a tight fit for the two meshed ends.
 - To tension: pull the tails, trim them. Undo the two plate screws to remove the belt.
@@ -42,5 +42,5 @@ Two printed parts: the saddle and a separate belt lock plate. The saddle covers 
 - Material: PETG or ASA.
 - Orientation: both parts as modelled (saddle axis vertical).
 - Layer height / walls / infill: 0.12 mm layers, 4 walls, 40% infill.
-- Hardware: 2x M3 heat-set insert (4 mm long, 4.2 mm pockets), 2x M3x10 screw, 2x M3 washer.
+- Hardware: 2x M3 heat-set insert (4 mm long, 4.0 mm pockets, 4.0 mm deep, 1.6 mm wall all round), 2x M3x10 screw, 2x M3 washer.
 - Notes: tune `ring_fit`, `ridge_h` and `lock_slot_w` in `src/lib/drive.scad`. `src/lib/assembly.scad` draws the belt, ring and EAF pulley for screenshots (`-D section=true` for the cut view, `-D explode=30` to lift the plate) and is not rendered.

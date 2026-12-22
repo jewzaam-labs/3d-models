@@ -17,7 +17,7 @@ A plain Bahtinov focus mask for the front of a Celestron C6, generated from the 
 
 - Pattern: period p = F / 150 = 10 mm, slit = stem = p / 2 = 5 mm (same convention as the tri-Bahtinov calculator by Takagi, [calculator](https://satakagi.github.io/tribahtinovWebApps/Tri-Bahtinov_symmetric.html)). Upper half slits vertical, lower half split by a vertical stem, slits tilted +-20 degrees. Slit ends are rounded.
 - C6: aperture 150 mm, F 1500 mm ([Celestron](https://www.celestron.com/products/c6-optical-tube-assembly-cg-5-dovetail)), secondary housing 57.5 mm (seat radius 28.75 mm, from an existing C6 mask). Checked by eye against the Printables C6 mask ([843358](https://www.printables.com/model/843358-bahtinov-focus-mask-celestron-6-sct)): its centre hole is about 0.36 of the outer diameter, ours 57.5 / 156 = 0.37. No dimensions were taken from that model.
-- Housing height above the corrector is unknown. `sleeve_h` 15 keeps the plate at least 15 mm above the corrector whatever it is: another C6 owner measured that 15 mm clears the dew ring cables (the ring itself is about 3 mm tall, second-hand). Measure the housing height and shorten `sleeve_h` if you want the plate closer.
+- Housing height above the corrector is unknown. `sleeve_h` 18 keeps the plate at least 18 mm above the corrector whatever it is: another C6 owner found 15 mm tabs resting on the dew ring (about 3 mm tall) clear its cables, so 15 + 3 = 18 mm (second-hand figures). The sleeve rests on the secondary housing only and never touches the corrector. Measure the housing height and shorten `sleeve_h` if you want the plate closer.
 - Support ribs (2 mm wide, 3 mm deep) run only under solid stems and rings, never under a slit.
 
 ## Print

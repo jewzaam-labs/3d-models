@@ -40,7 +40,9 @@ module _body() {
 }
 
 // one shoulder as a swept polyhedron: a cross-section (radial r, axial z) is swept along the arc.
-// The outer axial face (z = zface) has a 45 degree chamfer along the whole arc, ramp ends included.
+// The outer axial face has a 45 degree chamfer along the whole arc, ramp ends included. The channel
+// side face is vertical up to the belt back, then flares 45 degrees so the printed upper guide wall
+// does not overhang more than 45 degrees (no supports).
 // side = 0: shoulder at z 0..sw with the chamfer on z = 0; side = 1: mirror at z pad_w - sw..pad_w.
 module _shoulder(side) {
     sw = shoulder_w() + 0.05;
@@ -50,8 +52,9 @@ module _shoulder(side) {
         let(ri = body_r(a) - 0.5,
             ro = max(shoulder_r(a), body_r(a) + 0.1),
             c = min(edge_chamfer(), ro - ri - 0.2))
-        [[ri, 0], [ro - c, 0], [ro, c], [ro, sw], [ri, sw]];
-    m = 5;
+        let(rv = min(guide_vert_r(), ro - 0.05))       // vertical guide wall up to rv, then 45 degree flare
+        [[ri, 0], [ro - c, 0], [ro, c], [ro, sw - (ro - rv)], [rv, sw], [ri, sw]];
+    m = 6;
     pts = [for (a = angles) for (q = sect(a)) [q[0] * cos(a), q[0] * sin(a), side == 0 ? q[1] : pad_w() - q[1]]];
     quads = [for (i = [0 : na - 2], j = [0 : m - 1])
                 [i * m + j, i * m + (j + 1) % m, (i + 1) * m + (j + 1) % m, (i + 1) * m + j]];

@@ -1,37 +1,43 @@
 ---
-title: Sigma 20mm Art EAF Belt Drive
-summary: Split clamp pulley and GT2 EAF pulley that drive the Sigma 20mm f/1.4 Art focus ring with an open GT2 belt.
+title: Sigma 20mm Art EAF Belt Saddle
+summary: Partial-wrap saddle and clamp bar that pin an open GT2 belt to the Sigma 20mm f/1.4 Art focus ring for an EAF.
 category: Camera
-tags: [sigma-20mm-art, eaf, focuscube2, belt, astrophotography]
+tags: [sigma-20mm-art, eaf, belt, gt2, astrophotography]
 status: draft
 parametric: no
 ---
 
-# Sigma 20mm Art EAF Belt Drive
+# Sigma 20mm Art EAF Belt Saddle
 
 ![cover](images/cover.png)
 
-A two-half clamp pulley grips the focus ring; an open retail GT2 6 mm belt runs to a 20-tooth pulley on the EAF shaft. Both belt ends are pinned in an anchor block on the clamp, opposite the EAF.
+A saddle covers about 140 degrees of the focus ring. Its lens side has axial ridges that mesh with the ring ribs, its outside has a GT2 toothed channel with belt guides. An open GT2 6 mm belt wraps over it and runs to the EAF pulley (not part of this model); both belt ends finish in the clamp window and are pinned by the clamp bar. Belt tension, set only by sliding the EAF, presses the saddle onto the ring.
 
 ## Constraints
 
-- Fits: Sigma 20mm f/1.4 Art focus ring, 80 mm over the ribs, 30 mm wide.
-- Clearance: 24 mm free below the focus ring is the only hard limit. The lens pulley is 19.6 mm long, 91.4 mm flange diameter.
-- EAF: FocusCube2 universal, shaft bore `eaf_shaft_d` (6 mm placeholder, set to the real coupler) with an M3 set screw.
-- Plate: William Optics dovetail plate, 105 mm wide, lens centred. Motor carrier is not modelled yet (needs plate slot positions and FocusCube2 bracket holes).
-- Drive: GT2, 140 teeth on the lens (pitch diameter 89.13 mm, tip OD 88.37 mm), 20 on the EAF (12.73 / 11.97 mm), 7:1. Centre distance 92 mm, EAF carrier slot to adjust.
-- Belt: open GT2 6 mm. Loop-equivalent length 359.9 mm; cut 400 mm so both ends reach the anchor.
+- Fits: Sigma 20mm f/1.4 Art focus ring, 80 mm over the ribs, 30 mm wide. Saddle is 22 mm wide.
+- Clearance: 24 mm free below the ring is the only hard limit. Saddle outer radius is 45.7 mm (flange) against the 40 mm ring radius.
+- Belt: open GT2, 6 mm wide, 2 mm pitch. Saddle teeth are 140-tooth GT2 (pitch diameter 89.13 mm). Start from a 360 mm length and trim so the two ends meet inside the clamp window at the tension you want; there is no extra belt.
+- EAF pulley: not modelled. Use a GT2 20-tooth pulley; centre distance about 92 mm, set by the EAF carrier slot.
+- Rib pitch: `ridge_pitch` in `src/lib/drive.scad` is 0.75 mm, estimated from a photo. Count the ring ribs over 10 mm and set it.
+
+## Clamp
+
+- Four M3x8 screws. Heads sit in counterbores on the lens side, recessed below the ridges. Screws go radially out through the saddle shoulders and the bar. M3 nuts sit in hex pockets in the top of the bar.
+- Tightening the nuts draws the bar onto the belt ends. The bar underside is 0.15 mm below the belt back, so it squeezes the belt into the channel teeth.
+- Two screws hold each belt end, one either side of the belt.
 
 ## Decisions
 
-- **Open belt, ends pinned:** the lens needs little travel, so a long belt with both ends anchored on the pulley opposite the EAF avoids hunting for a stock closed-loop length. A custom-pitch printed TPU belt was built first and dropped in favour of retail GT2.
-- **Split clamp, not a solid ring:** the ring cannot be slid on from either end with the lens assembled.
-- **Set screws pinch the belt ends:** two M3x8 self-tapping screws, one per end. A buckle-in-pocket anchor is the alternative if they slip.
+- **Partial wrap:** the belt tension is what holds the saddle on, so it does not need to go round the whole ring. Span is `half_deg` either side of the apex, ends ramp down to the ring over `ramp_deg`.
+- **Teeth under the belt, including the clamp window,** so the belt cannot slide on the saddle.
+- **Open retail GT2 belt:** a closed loop in a stock length was hard to buy; an open belt is cut to length.
+- **Saddle outline is one polygon per solid:** the toothed channel, shoulders and body are separate extrusions that overlap, so the STLs are watertight (checked: every edge shared by exactly two triangles).
 
 ## Print
 
-- Material: PETG or ASA for both pulleys.
-- Orientation: axis vertical, as rendered. `lens_pulley` prints both halves.
-- Layer height / walls / infill: 4 walls, 40% infill on the pulleys.
-- Hardware: 2x M3x16 bolt and nut for the clamp, 2x M3x8 for the belt ends, 1x M3 set screw and nut for the EAF pulley.
-- Notes: first print is a fit test. Tune `lens_fit` in `src/lib/drive.scad` and `clamp_gap` in `src/lens_pulley.scad`.
+- Material: PETG or ASA.
+- Orientation: saddle axis vertical, as modelled. Bar prints as an arch with the nut pockets facing up.
+- Layer height / walls / infill: 0.12 mm layers, 4 walls, 40% infill.
+- Hardware: 4x M3x8 screw, 4x M3 nut.
+- Notes: tune `ring_fit` and `ridge_pitch` in `src/lib/drive.scad` first. `src/lib/assembly.scad` shows the belt, ring and EAF pulley for screenshots and is not rendered.

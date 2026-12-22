@@ -52,7 +52,7 @@ function tooth_min_h() = 0.3;     // teeth stop where they would be shallower th
 // the tails stick out of the top. No clamp screw: the slot is a tight fit for the interlocked ends.
 // Pull the tails to tension, trim them. Two M3 screws with washers hold the plate to the saddle
 // (heat-set inserts in the shoulders).
-function lock_slot_w() = 2.1;     // two GT2 ends meshed teeth to teeth (about 2.0) plus clearance
+function lock_slot_w() = 2.4;     // two GT2 ends meshed teeth to teeth measure 2.2 mm (locked), the slot prints about 0.15 mm under size
 function lock_lip_r()  = 2;       // rounding of the plate underside edges the belt bends around
 function lock_t()      = 18;      // plate length along the tangent
 function lock_thick()  = 6;       // plate thickness: 6 + 0.5 washer + 3.5 thread = M3x10

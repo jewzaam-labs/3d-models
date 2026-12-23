@@ -56,6 +56,8 @@ function lock_slot_w() = 2.4;     // two GT2 ends meshed teeth to teeth measure 
 function lock_lip_r()  = 2;       // rounding of the plate underside edges the belt bends around
 function lock_t()      = 18;      // plate length along the tangent
 function lock_thick()  = 6;       // plate thickness: 6 + 0.5 washer + 3.5 thread = M3x10
+function lock_squeeze()= 0.15;    // the clamp rib presses this far into the belt back
+function lock_rib_r()  = belt_back_r() - lock_squeeze();   // radius of the rib underside, concentric with the saddle
 function lock_chamfer()= 0.8;     // outside edges of the plate
 // plate screw offset from the centre: the insert pocket is centred on the flat top of the shoulder,
 // between the outside chamfer and where the 45 degree flare starts

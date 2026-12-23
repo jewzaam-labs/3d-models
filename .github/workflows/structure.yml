@@ -29,5 +29,5 @@ jobs:
       - name: Script tests
         run: make test-tools
 
-      - name: Check structure and index
+      - name: Check structure
         run: make test-structure

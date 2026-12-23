@@ -18,8 +18,7 @@ models/
       <name>.stl   one per top-level src file, generated
 templates/model/   copy to start a model
 docs/               structure.md (this file), workflows.md
-INDEX.md           generated model table
-scripts/models.py  structure check, index builder, renderer
+scripts/models.py  structure check, renderer
 ```
 
 Model directories hold exactly `README.md`, `images/`, `src/`, `stl/`. Nothing else.
@@ -40,7 +39,7 @@ Front matter mirrors what MakerWorld asks for when posting a model (name, catego
 | Front matter | Rule |
 | --- | --- |
 | `title` | the model's name; must equal the H1 |
-| `summary` | one line, max 120 chars; the description shown in the index |
+| `summary` | one line, max 120 chars; the description shown in listings |
 | `category` | free text, one value (`Tools`, `Camera`, ...) |
 | `tags` | `[a, b]`, non-empty; what it is and what it fits (`nina`, `telescope`, `bracket`) |
 | `status` | `draft` (not printed or unproven) or `tested` (printed and fits) |
@@ -62,10 +61,6 @@ Parametric variables are documented in the `.scad` header comment, not the READM
 - video, GIF
 - old versions: no `v1/`, `old/`, `archive/`, `wip/`. Git history and tags are the archive. A retired model is deleted.
 - screenshots larger than 1 MB, or unreferenced images
-
-## Index
-
-`INDEX.md` is a generated table (thumbnail from `images/cover.*`, title, summary, category, status, tags), linked from the root README. Edit a model's front matter, run `make index`, commit. CI fails when it is stale.
 
 ## Rendering
 

@@ -51,7 +51,6 @@ class Base(unittest.TestCase):
         return d
 
     def errors(self):
-        models.index(check_only=False, quiet=True)
         return models.check()
 
 
@@ -94,12 +93,6 @@ class Check(Base):
         errs = self.errors()
         self.assertTrue(any("cover" in e for e in errs))
         self.assertTrue(any("not referenced" in e for e in errs))
-
-    def test_stale_index(self):
-        self.make()
-        self.errors()
-        (self.root / "INDEX.md").write_text("old\n")
-        self.assertTrue(any("stale" in e for e in models.check()))
 
     def test_parametric_needs_single_file(self):
         d = self.make(readme=README.replace("parametric: no", "parametric: yes"))

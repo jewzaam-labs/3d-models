@@ -10,7 +10,7 @@ SINCE ?= origin/main
 MODEL ?=
 RENDER_ARGS = $(if $(MODEL),--model $(MODEL),$(if $(SINCE),--since $(SINCE)))
 
-.PHONY: help check index stl test test-structure test-render test-tools
+.PHONY: help check stl test test-structure test-render test-tools
 
 help: ## list targets
 	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | sed 's/:.*##/ -/'
@@ -22,14 +22,11 @@ test: test-tools test-structure test-render ## everything CI runs
 test-tools: ## unit tests for scripts/models.py
 	$(PYTHON) -m unittest discover -s tests -v
 
-test-structure: ## repo layout, README front matter, INDEX.md freshness
+test-structure: ## repo layout, README front matter
 	$(PYTHON) scripts/models.py check
 
 test-render: ## committed STLs of changed models match a fresh render
 	$(PYTHON) scripts/models.py render --check --openscad '$(OPENSCAD)' $(RENDER_ARGS)
-
-index: ## regenerate INDEX.md
-	$(PYTHON) scripts/models.py index
 
 stl: ## render changed models (MODEL=<slug> for one, SINCE= for all)
 	$(PYTHON) scripts/models.py render --openscad '$(OPENSCAD)' $(RENDER_ARGS)

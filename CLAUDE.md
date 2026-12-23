@@ -7,7 +7,7 @@ Parametric OpenSCAD models for 3D printing (Bambu Lab X1 Carbon, enclosed: PLA, 
 - One directory per model: `models/<slug>/{README.md,images/,src/,stl/}`. Nothing else in it.
 - Current state only. No `.3mf`, video, old versions, version suffixes in names. Git is the history.
 - `src/*.scad` (top level) are render targets; helpers go in `src/lib/` (not with `parametric: yes`: one self-contained file). Each has a committed `stl/<same-name>.stl`.
-- Never hand-edit an STL or the `INDEX.md`. Run `make stl`, `make index`.
+- Never hand-edit an STL. Run `make stl`.
 - README starts from [templates/model/README.md](templates/model/README.md): front matter (`title`, `summary`, `category`, `tags`, `status`, `parametric`), `## Constraints`, optional `## Decisions`, `## Print`. Needs `images/cover.png`.
 - Document parameters in the `.scad` header, not the README.
 - Run `make test` before pushing; it is what CI runs.

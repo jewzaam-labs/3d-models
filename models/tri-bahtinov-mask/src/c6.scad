@@ -1,4 +1,8 @@
-// Celestron C6 (classic SCT) mask. Aperture 150 mm, F 1500 mm, secondary hole radius 28.75 mm taken from an existing C6 mask.
-// Secondary height and dew heater offset unknown: sleeve_h 20 puts the plate at least 20 mm above the corrector if the secondary is short.
+// Celestron C6 tri-Bahtinov mask. Aperture 150 mm, F 1500 mm.
+// Measured on the telescope: secondary housing OD 57.0 (sleeve bore 57.5), housing face 15 mm above the corrector,
+// dew ring 4 mm tall with cables/clips 19 mm above the ring (plate underside must be >= 23 mm above the corrector),
+// face hardware (Bob's knobs) inside a 46 mm circle.
+// Plate underside = 15 + sleeve_h = 25 mm above the corrector, so there are no ribs under the plate (rib_h 0).
+// The 2 mm wide shelf (r 26.75 to 28.75) rests on the housing face. Barrel below the plate = sleeve_h + skirt_d = 16 mm.
 include <lib/tribahtinov.scad>
-F = 1500; aperture = 150; obstr = 57.5; seat_in_r = 26.25; skirt_d = 2; sleeve_h = 20;
+F = 1500; aperture = 150; obstr = 57.5; seat_in_r = 26.75; skirt_wall = 2.4; skirt_d = 6; sleeve_h = 10; rib_h = 0;

@@ -94,7 +94,7 @@ module ribs2d() {
     for (a = [0, 120, 240]) rotate(a) translate([sleeve_wall_out - 0.5, -rib_w/2]) square([out_r + 1 - sleeve_wall_out + 0.5, rib_w]);
     for (a = [60, 180, 300]) rotate(a) translate([mid_r, -rib_w/2]) square([out_r + 1 - mid_r, rib_w]);
 }
-module ribs() translate([0, 0, t - 0.01]) linear_extrude(rib_h + 0.01) ribs2d();
+module ribs() if (rib_h > 0) translate([0, 0, t - 0.01]) linear_extrude(rib_h + 0.01) ribs2d();   // rib_h = 0: no ribs
 
 // sleeve: tube from the plate up, with a recess (skirt) at its end that centres it on the housing
 module sleeve() rotate_extrude() polygon([

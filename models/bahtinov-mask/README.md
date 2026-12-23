@@ -13,6 +13,8 @@ parametric: no
 
 A plain Bahtinov focus mask for the front of a Celestron C6, generated from the focal length and aperture. A short sleeve in the centre seats on the secondary housing, so the plate floats above the corrector and clears the dew heater ring and its cable clips. Same mount as the [tri-Bahtinov mask](../tri-bahtinov-mask/README.md); the pattern is the classic three-group Bahtinov.
 
+![mechanical drawing](images/drawing.png)
+
 ## Constraints
 
 - Pattern: period p = F / 150 = 10 mm, slit = stem = p / 2 = 5 mm (same convention as the tri-Bahtinov calculator by Takagi, [calculator](https://satakagi.github.io/tribahtinovWebApps/Tri-Bahtinov_symmetric.html)). Upper half slits vertical, lower half split by a vertical stem, slits tilted +-20 degrees and fanning outward toward the rim.

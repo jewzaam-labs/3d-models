@@ -5,3 +5,4 @@
 // Plate underside = 15 + sleeve_h = 25 mm above the corrector. Shelf on the housing face is 2 mm wide (r 26.75 to 28.75).
 // Barrel below the plate = sleeve_h + skirt_d = 16 mm, so the sleeve ends 9 mm above the corrector.
 include <lib/bahtinov.scad>
+part_mask();

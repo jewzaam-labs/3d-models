@@ -7,3 +7,4 @@
 include <lib/tribahtinov.scad>
 F = 1500; aperture = 150; obstr = 57.5; seat_in_r = 26.75; skirt_wall = 2.4; skirt_d = 6; sleeve_h = 10; rib_h = 0; round_slits = false;   // square slit ends pass more light
 out_w = 3; in_w = 3;   // narrow solid rings: slits run from r 31.75 (just outside the sleeve) to r 72; the 1, 2, 3 sector pits sit in the 6 mm outer band
+outer_shift = 7; pit_r = 1.5;   // outer slit grid shifted so no narrow slit sits beside the sector stems; smaller pits

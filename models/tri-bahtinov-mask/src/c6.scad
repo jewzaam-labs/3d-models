@@ -5,4 +5,4 @@
 // Plate underside = 15 + sleeve_h = 25 mm above the corrector, so there are no ribs under the plate (rib_h 0).
 // The 2 mm wide shelf (r 26.75 to 28.75) rests on the housing face. Barrel below the plate = sleeve_h + skirt_d = 16 mm.
 include <lib/tribahtinov.scad>
-F = 1500; aperture = 150; obstr = 57.5; seat_in_r = 26.75; skirt_wall = 2.4; skirt_d = 6; sleeve_h = 10; rib_h = 0;
+F = 1500; aperture = 150; obstr = 57.5; seat_in_r = 26.75; skirt_wall = 2.4; skirt_d = 6; sleeve_h = 10; rib_h = 0; round_slits = false;   // square slit ends pass more light

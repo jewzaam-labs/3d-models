@@ -54,7 +54,7 @@ module sleeve() rotate_extrude() polygon([
 
 module test_strip() translate([0, -stem/2, -1]) cube([r_ext + 1, stem, t + 2]);
 
-mirror([1, 0, 0]) union() {
+module part_mask() mirror([1, 0, 0]) union() {
     if (test_part) { sleeve(); linear_extrude(t) ring(seat_in_r, sleeve_wall_out); intersection() { linear_extrude(t) ring(seat_in_r, r_ext); test_strip(); } }
     else { plate(); sleeve(); }
 }

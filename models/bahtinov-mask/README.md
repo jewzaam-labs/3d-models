@@ -15,6 +15,10 @@ A plain Bahtinov focus mask for the front of a Celestron C6, generated from the 
 
 ![mechanical drawing](images/drawing.png)
 
+Clearances on the telescope (half cut away; the red zone is the dew ring wiring keep-out):
+
+![clearances](images/clearance.png)
+
 ## Constraints
 
 - Pattern: period p = F / 150 = 10 mm, slit = stem = p / 2 = 5 mm (same convention as the tri-Bahtinov calculator by Takagi, [calculator](https://satakagi.github.io/tribahtinovWebApps/Tri-Bahtinov_symmetric.html)). Upper half slits vertical, lower half split by a vertical stem, slits tilted +-20 degrees and fanning outward toward the rim.

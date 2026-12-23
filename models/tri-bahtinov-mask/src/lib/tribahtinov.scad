@@ -12,6 +12,7 @@
 // Plate underside = 17 + sleeve_h above the corrector; ribs hang rib_h below the plate. Keep plate_clear well above the clips and wires.
 
 $fn = 120;
+round_slits = true;  // false: square slit ends (more light)
 test_part = false;   // true: sleeve + one plain full-radius strip of plate (no ribs, no markers, rim arc) to swing around the telescope and check clearances
 
 // ---- optics ----
@@ -70,7 +71,7 @@ module sector_slots(g) rotate(g) {
     intersection() { ring(mid_r + stem/2, out_r); wedge(-60, 0);  slits(-angle, md(w/2 - out_r, p)); }
 }
 
-module slots2d() rounded(w/2 - 0.01) for (g = [0, 120, 240]) sector_slots(g);
+module slots2d() if (round_slits) rounded(w/2 - 0.01) for (g = [0, 120, 240]) sector_slots(g); else for (g = [0, 120, 240]) sector_slots(g);
 
 // screw markers: 1, 2, 3 dots through the outer support, at the three sector angles (sky view, 1 = 120 deg)
 module markers2d() {   // blind pits on the sky face (not through holes: no extra light), 1 mm deep

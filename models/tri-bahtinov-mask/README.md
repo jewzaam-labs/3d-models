@@ -15,6 +15,10 @@ A tri-Bahtinov focus mask for the front of a Celestron Schmidt-Cassegrain, gener
 
 ![C6 mechanical drawing](images/drawing.png)
 
+C6 clearances on the telescope (half cut away; the red zone is the dew ring wiring keep-out):
+
+![C6 clearances](images/clearance.png)
+
 ## Constraints
 
 - Pattern: Takagi's tri-Bahtinov calculator (port of C.Y. Tan's generate.py, [calculator](https://satakagi.github.io/tribahtinovWebApps/Tri-Bahtinov_symmetric.html)): period p = F / 150, slit = stem = p/2, three 120 degree sectors, inner ring horizontal, outer ring tilted +-10 degrees. Slit ends are rounded on the C9.25 and square on the C6 (`round_slits`), which passes more light.

@@ -19,12 +19,12 @@ A plain Bahtinov focus mask for the front of a Celestron C6, generated from the 
 - C6: aperture 150 mm, F 1500 mm ([Celestron](https://www.celestron.com/products/c6-optical-tube-assembly-cg-5-dovetail)), secondary housing 57.5 mm (seat radius 28.75 mm, from an existing C6 mask). Checked by eye against the Printables C6 mask ([843358](https://www.printables.com/model/843358-bahtinov-focus-mask-celestron-6-sct)): its centre hole is about 0.36 of the outer diameter, ours 57.5 / 156 = 0.37. No dimensions were taken from that model.
 - Housing height above the corrector is unknown. The barrel (sleeve 12 mm + 2 mm skirt = 14 mm below the plate) stays well under 18 mm, the length at which another C6 owner estimates a barrel would touch the corrector (second-hand figure, absolute max). The sleeve rests on the secondary housing only and must never touch the corrector. The plate sits housing height + 12 mm above the corrector; it clears the dew ring cables (about 18 mm above the corrector, second-hand) if the housing is at least 6 mm tall. Measure the housing height and the cable top, then adjust `sleeve_h`.
 - Slits are square-ended and run to the aperture edge and to the sleeve wall, to pass as much light as possible. No extra support rings: the plate is small and stiff enough.
-- Support ribs (2 mm wide, 3 mm deep) run only under solid stems and rings, never under a slit.
+- No ribs or rings under the plate: only the sleeve hangs below it, so nothing can catch the dew ring clips and wires.
 
 ## Print
 
 - Material: PETG or PLA.
-- Orientation: sky face on the bed, sleeve and ribs pointing up.
+- Orientation: sky face on the bed, sleeve pointing up.
 - Layer height / walls / infill: 0.2 mm layers, 2 walls, 15 % infill suggested, not yet printed (plate 2.4 mm).
 - Supports: none.
 - Notes: mask is 156 mm across. Print `fittest_c6` first to check the seat on the secondary housing.

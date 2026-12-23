@@ -11,16 +11,15 @@
 //   F, BF, aperture, obstr      optics, mm (obstr = secondary housing OD)
 //   angle                       tilt of the two lower groups from the upper group, degrees
 //   out_w, in_w, rim, t         solid ring widths inside the aperture edge / outside the secondary, extra rim, plate thickness, mm
-//   Slit ends are square (no rounding): rounding costs light, and the plate is stiff enough without extra support rings.
+//   Slit ends are square (no rounding) and there are no ribs or extra rings under the plate: nothing hangs down to catch the dew ring clips and wires.
 //   sleeve_h, skirt_d, skirt_cl, skirt_wall, seat_in_r   mount geometry, mm
-//   rib_h, rib_w                support ribs under solid stems only
 
 $fn = 120;
 test_part = false;   // true: sleeve + one plain strip of plate, to check the seat and clearances
 
 F = 1500; BF = 150; aperture = 150; obstr = 57.5; angle = 20;
 out_w = 0; in_w = 3; rim = 3; t = 2.4;   // slits run to the aperture edge and to just outside the sleeve (sleeve outer radius 31.25)
-sleeve_h = 12; rib_h = 3; rib_w = 2;
+sleeve_h = 12;
 seat_in_r = 26.25; skirt_cl = 0; skirt_wall = 2.5; skirt_d = 2;
 
 housing_r = obstr/2;
@@ -47,13 +46,6 @@ module slots2d() {
 
 module plate() linear_extrude(t) difference() { circle(r_ext); circle(seat_in_r); slots2d(); }
 
-// ribs hang under the solid stems and rings only, never under a slit
-module ribs2d() {
-    ring(out_r + 1, out_r + 1 + rib_w);
-    for (a = [0, 180, 270]) rotate(a) translate([sleeve_wall_out - 0.5, -rib_w/2]) square([out_r + 1 - sleeve_wall_out + 0.5, rib_w]);
-}
-module ribs() translate([0, 0, t - 0.01]) linear_extrude(rib_h + 0.01) ribs2d();
-
 module sleeve() rotate_extrude() polygon([
     [seat_in_r, t - 0.01], [sleeve_wall_out, t - 0.01],
     [sleeve_wall_out, t + sleeve_h + skirt_d], [housing_r + skirt_cl, t + sleeve_h + skirt_d],
@@ -64,5 +56,5 @@ module test_strip() translate([0, -stem/2, -1]) cube([r_ext + 1, stem, t + 2]);
 
 mirror([1, 0, 0]) union() {
     if (test_part) { sleeve(); linear_extrude(t) ring(seat_in_r, sleeve_wall_out); intersection() { linear_extrude(t) ring(seat_in_r, r_ext); test_strip(); } }
-    else { plate(); sleeve(); ribs(); }
+    else { plate(); sleeve(); }
 }

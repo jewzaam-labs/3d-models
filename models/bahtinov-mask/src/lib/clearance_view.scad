@@ -17,7 +17,7 @@ module cut(c, a = 1) color(c, a) difference() { children(); cutaway(); }   // cu
 cut("lightskyblue", 0.35) translate([0, 0, -3]) cylinder(r = 82, h = 2.99);                // corrector plate
 cut("slategray") translate([0, 0, -0.01]) cylinder(r = 28.5, h = 15.01);                     // secondary housing
 cut("black") translate([0, 0, 15]) cylinder(r = 23, h = 2);                                // face hardware inside the 46 mm circle
-cut("darkorange") ring3(76, 80, 0, 4);                                                     // dew ring
+cut("darkorange") ring3(72, 80, 0, 4);                                                     // dew ring
 cut("red", 0.35) ring3(72, 80, 4, 23);                                                     // wiring and clips keep-out, ring top to 23
 cut("silver", 0.4) ring3(82, 87, -10, 15);                                                 // telescope tube, front rim at 15
 cut("gold") translate([0, 0, plate_top]) rotate([180, 0, 0]) part_mask();                  // mask, flipped to its in-use orientation

@@ -12,6 +12,8 @@
 // Plate underside = 17 + sleeve_h above the corrector; ribs hang rib_h below the plate. Keep plate_clear well above the clips and wires.
 
 $fn = 120;
+pit_r = 2;           // radius of the 1, 2, 3 sector pits on the sky face, mm
+outer_shift = 0;     // shifts the outer-ring slit grid along the slit normal (mm), mirrored about each radial stem; changes which slit sits beside the stem
 round_slits = true;  // false: square slit ends (more light)
 test_part = false;   // true: sleeve + one plain full-radius strip of plate (no ribs, no markers, rim arc) to swing around the telescope and check clearances
 
@@ -67,8 +69,8 @@ module sector_slots(g) rotate(g) {
     // inner ring: one 120 deg wedge, horizontal slits
     intersection() { ring(in_r, mid_r - stem/2); wedge(120, 240); slits(0, 0); }
     // outer ring: two 60 deg wedges, slits tilted +-angle
-    intersection() { ring(mid_r + stem/2, out_r); wedge(0, 60);   slits(angle,  md(out_r + stem + w/2, p)); }
-    intersection() { ring(mid_r + stem/2, out_r); wedge(-60, 0);  slits(-angle, md(w/2 - out_r, p)); }
+    intersection() { ring(mid_r + stem/2, out_r); wedge(0, 60);   slits(angle,  md(out_r + stem + w/2 + outer_shift, p)); }
+    intersection() { ring(mid_r + stem/2, out_r); wedge(-60, 0);  slits(-angle, md(w/2 - out_r - outer_shift, p)); }
 }
 
 module slots2d() if (round_slits) rounded(w/2 - 0.01) for (g = [0, 120, 240]) sector_slots(g); else for (g = [0, 120, 240]) sector_slots(g);
@@ -78,7 +80,7 @@ module markers2d() {   // blind pits on the sky face (not through holes: no extr
     mr = (out_r + r_ext)/2;
     for (m = [[120, 1], [0, 2], [240, 3]])
         rotate(m[0]) for (i = [0 : m[1]-1])
-            rotate((i - (m[1]-1)/2) * 360 * 8 / (2*PI*mr)) translate([mr, 0]) circle(2.0, $fn = 24);
+            rotate((i - (m[1]-1)/2) * 360 * 8 / (2*PI*mr)) translate([mr, 0]) circle(pit_r, $fn = 24);
 }
 PI = 3.14159265;
 

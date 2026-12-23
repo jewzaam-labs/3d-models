@@ -2,3 +2,4 @@
 // Seat radius = 45.5 + skirt_cl (0.15 mm).
 include <lib/tribahtinov.scad>
 test_part = true; skirt_cl = 0.15;
+part_mask();

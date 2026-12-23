@@ -24,8 +24,8 @@ Two printed parts: the saddle and a separate belt lock plate. The saddle covers 
 
 - The plate (`lens_belt_lock`) is a separate part. Lay the belt in the saddle channel first, then fit the plate on the shoulders at the apex. Two M3x10 screws with washers (6 mm plate, 0.5 mm washer, about 3.5 mm into the insert) go into two M3 heat-set inserts (4 mm long) in the saddle shoulders, one either side of the slot. The screw holes are plain through holes, no head recess.
 - The plate has one slot in the middle (2.4 mm). The belt ends run under the plate from either side, turn 90 degrees up into the slot round rounded underside edges (radius 2 mm), and the tails stick out of the top. Turning up puts the two ends tooth to tooth.
-- There is no clamp screw. The slot is not a snug fit: the two meshed ends measure 2.2 mm and the printed slot comes out about 0.15 mm under the modelled width.
-- The plate underside is concave, the same radius as the shoulder tops, so it rests on the shoulders along its whole length.
+- The clamp is a rib on the plate underside over the channel. Its underside is concentric with the saddle, 0.15 mm (`lock_squeeze`) below the belt back, so when the two plate screws pull the plate onto the shoulders the rib presses both belt ends into mesh with the channel teeth. Tension is held there, not by the slot. The slot is not a snug fit: the two meshed ends measure 2.2 mm and the printed slot comes out about 0.15 mm under the modelled width.
+- The plate body underside is concave, the same radius as the shoulder tops, so it rests on the shoulders along its whole length.
 - To tension: pull the tails, trim them. Undo the two plate screws to remove the belt.
 - The channel teeth on the +y half of the saddle are shifted half a pitch from the -y half. Without that, mirror-image teeth would meet tooth to tooth in the slot instead of interlocking.
 

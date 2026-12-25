@@ -65,9 +65,6 @@ module part_eaf_sled() {
         // cut: one big hole (a vertical slot) through the riser for the gear base, centred on the shaft, and four M3 slots for
         // the cube (C vertical, D across). All are short vertical slots so the cube can slide down until it rests on the foot
         color("red") _vslot(shaft_x(), shaft_y(), GEAR_HOLE_D(), zr);
-        // cut: pockets for the bolt heads of the rear plate-hole row where the lens-side wall passes over them
-        for (h = SLOTS()) if (h[1] > 40) color("red")
-            hull() for (dx = [-1, 1]) translate([h[0] - (SLOT_L() - BOLT_D()) / 2 + dx * (SLOT_L() - BOLT_D()) / 2, h[1], FT() - 0.01]) cylinder(d = 14, h = 9, $fn = 48);
         for (a = [-1, 1], b = [-1, 1]) color("red")
             _vslot(face_cx() + a * MHY() / 2, face_cy() + b * MHX() / 2, MHD(), zr);
         // cut: four tension slots along x over the plate holes (two rows)

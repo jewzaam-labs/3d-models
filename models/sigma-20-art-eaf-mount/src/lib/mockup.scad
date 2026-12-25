@@ -42,7 +42,7 @@ module cube_body() {
     // shaft and printed pulley straight on the shaft, behind the riser
     translate([shaft_x(), shaft_y(), z_face()]) {
         color("silver") cylinder(d = SHAFT_D(), h = SL());
-        color("limegreen") translate([0, 0, PUL_OFF()]) cylinder(d = PUL_D(), h = PUL_H());
+        color("limegreen") translate([0, 0, PUL_OFF()]) cylinder(d = PUL_D(), h = PUL_H() + HUB_EXT());
     }
 }
 module belt_marker() {

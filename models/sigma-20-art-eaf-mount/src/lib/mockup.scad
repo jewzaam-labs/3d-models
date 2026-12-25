@@ -3,12 +3,14 @@
 use <mount.scad>
 use <../eaf_sled.scad>
 
+show_lens = true;
+sled_alpha = 1;
 module plate() {
     color("goldenrod") difference() {
         translate([-PW() / 2, -PT(), 0]) cube([PW(), PT(), PL()]);
-        // placeholder slots across the plate
-        for (z = [30, 60, 90, 120, 150]) translate([0, -PT() - 1, z]) hull() for (dx = [-1, 1])
-            translate([dx * 25, 0, 0]) cylinder(d = 8, h = 1) ;
+        for (x = PH_X()) translate([x, -PT() - 1, PH_Z()]) rotate([-90, 0, 0]) cylinder(d = PH_D(), h = PT() + 2, $fn = 40);
+        for (p = PS_XZ()) translate([p[0], -PT() - 1, p[1]]) rotate([-90, 0, 0])
+            hull() for (dz = [-1, 1]) translate([0, dz * (PS_L() - PS_W()) / 2, 0]) cylinder(d = PS_W(), h = PT() + 2, $fn = 40);
     }
 }
 
@@ -53,11 +55,10 @@ module belt_marker() {
 
 module rig() {
     plate();
-    lens();
-    saddle_stub();
-    color("tomato") part_eaf_sled();
+    if (show_lens) { lens(); saddle_stub(); }
+    color("tomato", sled_alpha) part_eaf_sled();
     cube_body();
 }
 
 // the model frame has y up; rotate so the default view is upright (z up)
-rotate([90, 0, 0]) { belt_marker(); rig(); }
+rotate([90, 0, 0]) { if (show_lens) belt_marker(); rig(); }

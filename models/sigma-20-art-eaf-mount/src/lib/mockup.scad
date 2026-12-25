@@ -35,20 +35,19 @@ module saddle_stub() {
 }
 
 module cube_body() {
-    color("royalblue") translate([cube_cx() - CUBE_X() / 2, cube_cy() - CUBE_Y() / 2, z_face() - CUBE_D()])
-        cube([CUBE_X(), CUBE_Y(), CUBE_D()]);
+    // cube on its side: 56 mm tall, 63 mm across the plate, shaft end 14 mm from the lens-side end
+    color("royalblue") translate([cube_x0(), FT(), z_face() - CUBE_D()]) cube([CUBE_Y(), CUBE_X(), CUBE_D()]);
     // shaft and printed pulley straight on the shaft, behind the riser
-    translate([cube_cx() + SX(), cube_cy() + SY(), z_face()]) {
+    translate([shaft_x(), shaft_y(), z_face()]) {
         color("silver") cylinder(d = SHAFT_D(), h = SL());
         color("limegreen") translate([0, 0, MT() + PUL_OFF()]) cylinder(d = PUL_D(), h = PUL_H());
     }
 }
-
 module belt_marker() {
     // belt plane at BZ: straight runs from the saddle to the pulley, drawn thin
     color("green", 0.6) translate([0, 0, BZ() - 3]) linear_extrude(6) hull() {
         translate([0, AH()]) circle(r = RR() + 5);
-        translate([cube_cx() + SX(), cube_cy() + SY()]) circle(r = 7);
+        translate([shaft_x(), shaft_y()]) circle(r = 7);
     }
 }
 

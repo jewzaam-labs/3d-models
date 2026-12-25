@@ -22,6 +22,7 @@ function RIB_T() = MT();   // wall thickness along z: same as the riser, one sol
 // lens-side face at height FT + WALL_R. Centre (rx0 - WALL_R, FT + WALL_R). Its nearest point to the lens axis is the top, at
 // distance sqrt(rx0^2 + (AH - FT - WALL_R)^2) >= rx0 = LENS_R + LENS_GAP + 0.0, so it never gets closer to the lens than the riser.
 function WALL_R() = 44;
+function FOOT_MARGIN() = 7.25;   // foot edge to the nearest slot edge, front and back (owner)
 function CORNER_R() = 5;   // plan corner radius of the foot
 function EDGE_R() = 4;     // radius of the riser's top corners
 // vertical slot through the riser: round ends, nominal centre at (x, y), reaching SLOT_DOWN below and SLOT_UP above
@@ -41,8 +42,8 @@ module part_eaf_sled() {
     ry1 = FT() + CUBE_LIFT() + CUBE_X() + 5;                          // riser top
     zr = z_face();                                      // riser front face = cube shaft face
     fx0 = min(HX1(), HX2()) - (SLOT_L() - BOLT_D()) - BOLT_D() / 2 - 8;         // foot inner edge
-    fz0 = min(zr - CUBE_D(), PH_Z()[0] - 10);   // foot front edge, under the whole cube
-    fz1 = max(zr + MT() + GUSSET_D() + CORNER_R(), PH_Z()[1] + 10);   // foot back edge: reaches the rear row of plate holes
+    fz0 = PH_Z()[0] - BOLT_D() / 2 - FOOT_MARGIN();   // foot front edge: same margin past the front slots as at the back
+    fz1 = max(zr + MT() + GUSSET_D() + CORNER_R(), PH_Z()[1] + BOLT_D() / 2 + FOOT_MARGIN());   // foot back edge: the same margin past the rear slots
     difference() {
         union() {
             // riser plate: only the two top corners are rounded (seen from the front); the vertical edges stay square so the gussets meet the wall

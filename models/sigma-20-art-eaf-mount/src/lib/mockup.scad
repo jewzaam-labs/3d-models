@@ -8,7 +8,7 @@ sled_alpha = 1;
 module plate() {
     color("goldenrod") difference() {
         translate([-PW() / 2, -PT(), 0]) cube([PW(), PT(), PL()]);
-        for (x = PH_X()) translate([x, -PT() - 1, PH_Z()]) rotate([-90, 0, 0]) cylinder(d = PH_D(), h = PT() + 2, $fn = 40);
+        for (x = PH_X(), z = PH_Z()) translate([x, -PT() - 1, z]) rotate([-90, 0, 0]) cylinder(d = PH_D(), h = PT() + 2, $fn = 40);
         for (p = PS_XZ()) translate([p[0], -PT() - 1, p[1]]) rotate([-90, 0, 0])
             hull() for (dz = [-1, 1]) translate([0, dz * (PS_L() - PS_W()) / 2, 0]) cylinder(d = PS_W(), h = PT() + 2, $fn = 40);
     }

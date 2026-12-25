@@ -48,20 +48,23 @@ function HZ2() = 15.5;      // ASK plate hole / slot centre 2
 function HX2() = 21.5;      // ASK plate hole / slot centre 2
 function BOLT_D() = 5.5;  // ASK plate thread diameter + clearance
 function SLOT_L() = 18;      // sled slot length along x (tension travel is this minus the bolt)
-// one sled slot per hole in the two rows, over x = 0 and 21.5. With the sled pushed fully in the plate bolt sits at the
+// one sled slot per front-row hole, over x = 0 and 21.5. With the sled pushed fully in the plate bolt sits at the
 // slot's outer (+x) end; the slot runs inward (-x) from the hole, so sliding the sled out moves the bolt toward its inner end
-function SLOTS() = [for (z = PH_Z(), x = [HX1(), HX2()]) [x, z]];
+function SLOTS() = [for (x = [HX1(), HX2()]) [x, PH_Z()[0]]];   // only the front row: the cube sits over it; nothing is printed behind the riser to reach the rear row
 
 
 // derived: cube lying on its side on the foot (a 56 mm side face down, shaft 14 mm from the end that faces the lens).
 // shaft height above the plate top = foot thickness + shaft distance from the side face (E). The belt is open,
 // so the centre distance is free: the cube sits as close to the lens as LENS_GAP allows, to keep its weight near the plate.
-function shaft_y() = FT() + CUBE_X() / 2 + SX();
+function CUBE_LIFT() = 3;  // nominal gap between the cube's side and the foot; the riser's holes are slots so the cube slides down onto the foot
+function SLOT_DOWN() = 4;  // slot travel below the nominal hole position (reaches the foot with 1 mm to spare)
+function SLOT_UP() = 2;    // slot travel above it
+function shaft_y() = FT() + CUBE_LIFT() + CUBE_X() / 2 + SX();
 function cube_x0() = LENS_R() + LENS_GAP() + 5;           // cube end nearest the lens: 5 mm riser overhang plus the gap
 function shaft_x() = cube_x0() + (CUBE_Y() / 2 + SY());
 function cube_x1() = cube_x0() + CUBE_Y();
 function face_cx() = cube_x0() + CUBE_Y() / 2;            // centre of the shaft face, across the plate
-function face_cy() = FT() + CUBE_X() / 2;                 // centre of the shaft face, up
+function face_cy() = FT() + CUBE_LIFT() + CUBE_X() / 2;                 // centre of the shaft face, up
 // shaft face z: the belt plane minus coupler/pulley stack back from the riser
 function z_face() = BZ() - PUL_BZ() - PUL_OFF() - MT();
 

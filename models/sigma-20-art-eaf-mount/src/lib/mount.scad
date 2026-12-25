@@ -14,8 +14,8 @@ function AH()  = 64;      // ASK lens axis height above the plate top (24 below 
 function RZ()  = 51;      // plate front end to the focus ring front face: B = 82 to the mounting ring, minus 30 ring and 1 dead zone
 function RW()  = 30;      // focus ring width (known)
 function RR()  = 40;      // focus ring radius (known)
-function LENS_R() = 45;   // ASK lens body radius behind the ring (placeholder)
-function HOOD_R() = 52;   // ASK hood radius at the front (placeholder)
+function LENS_R() = 45;   // lens body radius: OD about 90 mm (owner), from the front of the plate to the focus ring
+function HOOD_R() = 45;   // front of the lens: same 90 mm OD as the body (owner: no wider hood)
 function BZ()  = RZ() + RW() / 2;   // belt plane: centre of the saddle channel, along z
 
 // ---- belt

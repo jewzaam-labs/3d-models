@@ -49,9 +49,7 @@ def model_dirs():
     return sorted(p for p in MODELS.iterdir() if p.is_dir()) if MODELS.is_dir() else []
 
 
-def check_model(d):
-    errs = []
-    e = lambda msg: errs.append(f"{d.name}: {msg}")  # noqa: E731
+def _check_entries(d, e):
     if not SLUG.match(d.name):
         e("directory name must be lowercase kebab-case")
     for child in d.iterdir():
@@ -64,38 +62,47 @@ def check_model(d):
         if p.is_file() and p.suffix.lower() in BANNED_EXT:
             e(f"file type not allowed: {rel}")
 
+
+def _check_meta(meta, e):
+    if not meta.get("title"):
+        e("front matter 'title' required (the name shown to people)")
+    if not meta.get("category"):
+        e("front matter 'category' required")
+    s = meta.get("summary", "")
+    if not s or len(s) > 120:
+        e("front matter 'summary' required, one line, max 120 chars")
+    if meta.get("parametric") not in YESNO:
+        e(f"front matter 'parametric' must be one of {YESNO}")
+    if meta.get("status") not in STATUSES:
+        e(f"front matter 'status' must be one of {STATUSES}")
+    if not tags_of(meta):
+        e("front matter 'tags' must be a non-empty list: [a, b]")
+
+
+def _check_readme(d, e):
+    """Return (meta, body) of the model README, reporting problems through e."""
     readme = d / "README.md"
-    body, meta = "", None
     if not readme.is_file():
         e("README.md missing")
+        return None, ""
+    meta, body = front_matter(readme.read_text(encoding="utf-8"))
+    if meta is None:
+        e("README.md needs front matter (summary, status, tags)")
     else:
-        meta, body = front_matter(readme.read_text(encoding="utf-8"))
-        if meta is None:
-            e("README.md needs front matter (summary, status, tags)")
-        else:
-            if not meta.get("title"):
-                e("front matter 'title' required (the name shown to people)")
-            if not meta.get("category"):
-                e("front matter 'category' required")
-            s = meta.get("summary", "")
-            if not s or len(s) > 120:
-                e("front matter 'summary' required, one line, max 120 chars")
-            if meta.get("parametric") not in YESNO:
-                e(f"front matter 'parametric' must be one of {YESNO}")
-            if meta.get("status") not in STATUSES:
-                e(f"front matter 'status' must be one of {STATUSES}")
-            if not tags_of(meta):
-                e("front matter 'tags' must be a non-empty list: [a, b]")
-        h1 = re.search(r"^# (.+?)\s*$", body, re.M)
-        if not h1:
-            e("README.md needs an H1 title")
-        elif meta and h1.group(1) != meta.get("title"):
-            e("README.md H1 must equal front matter 'title'")
-        for h in REQUIRED_H2:
-            if not re.search(rf"^## {h}\s*$", body, re.M):
-                e(f"README.md missing '## {h}' section")
+        _check_meta(meta, e)
+    h1 = re.search(r"^# (.+?)\s*$", body, re.M)
+    if not h1:
+        e("README.md needs an H1 title")
+    elif meta and h1.group(1) != meta.get("title"):
+        e("README.md H1 must equal front matter 'title'")
+    for h in REQUIRED_H2:
+        if not re.search(rf"^## {h}\s*$", body, re.M):
+            e(f"README.md missing '## {h}' section")
+    return meta, body
 
-    src, stl, img = d / "src", d / "stl", d / "images"
+
+def _check_sources(d, meta, e):
+    src, stl = d / "src", d / "stl"
     scads = {p.stem for p in src.glob("*.scad")} if src.is_dir() else set()
     stls = {p.stem for p in stl.glob("*.stl")} if stl.is_dir() else set()
     if not scads:
@@ -119,6 +126,9 @@ def check_model(d):
             if p.suffix != ".stl":
                 e(f"stl/ holds only .stl files: {p.name}")
 
+
+def _check_images(d, body, e):
+    img = d / "images"
     images = sorted(img.iterdir()) if img.is_dir() else []
     if not any(p.stem == "cover" for p in images):
         e("images/cover.(png|jpg|webp) required: it is the model thumbnail")
@@ -132,6 +142,15 @@ def check_model(d):
     for ref in re.findall(r"\]\((images/[^)\s]+)\)", body):
         if not (d / ref).is_file():
             e(f"README.md links missing file {ref}")
+
+
+def check_model(d):
+    errs = []
+    e = lambda msg: errs.append(f"{d.name}: {msg}")  # noqa: E731
+    _check_entries(d, e)
+    meta, body = _check_readme(d, e)
+    _check_sources(d, meta, e)
+    _check_images(d, body, e)
     return errs
 
 
@@ -161,6 +180,25 @@ def changed_models(since):
     return {f.split("/")[1] for f in files if f.startswith("models/") and f.count("/") >= 2}
 
 
+def _render_one(cmd, d, scad, tmp, check_only):
+    """Render one .scad; return an error message or None."""
+    # same models/<slug>/stl/<name>.stl layout everywhere; --check only adds the temp prefix
+    out = (tmp / d.relative_to(ROOT) if check_only else d) / "stl" / f"{scad.stem}.stl"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    rel = lambda p: p.relative_to(ROOT).as_posix()  # noqa: E731
+    r = subprocess.run(
+        cmd + ["--export-format", "binstl", "-o", rel(out), rel(scad)],
+        cwd=ROOT, timeout=900,
+    )
+    if r.returncode != 0 or not out.is_file() or out.stat().st_size == 0:
+        return f"{rel(scad)}: render failed"
+    if check_only:
+        committed = d / "stl" / f"{scad.stem}.stl"
+        if not committed.is_file() or committed.read_bytes() != out.read_bytes():
+            return f"{rel(committed)}: stale, re-render with make stl"
+    return None
+
+
 def render(openscad, check_only, only=None):
     cmd = shlex.split(openscad)
     errs = []
@@ -170,20 +208,9 @@ def render(openscad, check_only, only=None):
             if only is not None and d.name not in only:
                 continue
             for scad in sorted((d / "src").glob("*.scad")):
-                # same models/<slug>/stl/<name>.stl layout everywhere; --check only adds the temp prefix
-                out = (tmp / d.relative_to(ROOT) if check_only else d) / "stl" / f"{scad.stem}.stl"
-                out.parent.mkdir(parents=True, exist_ok=True)
-                rel = lambda p: p.relative_to(ROOT).as_posix()  # noqa: E731
-                r = subprocess.run(
-                    cmd + ["--export-format", "binstl", "-o", rel(out), rel(scad)],
-                    cwd=ROOT, timeout=900,
-                )
-                if r.returncode != 0 or not out.is_file() or out.stat().st_size == 0:
-                    errs.append(f"{rel(scad)}: render failed")
-                elif check_only:
-                    committed = d / "stl" / f"{scad.stem}.stl"
-                    if not committed.is_file() or committed.read_bytes() != out.read_bytes():
-                        errs.append(f"{rel(committed)}: stale, re-render with make stl")
+                err = _render_one(cmd, d, scad, tmp, check_only)
+                if err:
+                    errs.append(err)
     finally:
         for p in sorted(tmp.rglob("*"), reverse=True):
             p.rmdir() if p.is_dir() else p.unlink()

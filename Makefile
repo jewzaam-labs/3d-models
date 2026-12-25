@@ -1,4 +1,5 @@
 # Same targets locally and in CI. `make help` lists them.
+.DEFAULT_GOAL := check
 PYTHON ?= python
 # Pinned so renders are reproducible. Override with OPENSCAD=openscad to use a local install
 # (byte-for-byte STL match with CI then depends on your version).

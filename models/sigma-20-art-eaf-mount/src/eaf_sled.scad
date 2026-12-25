@@ -17,14 +17,21 @@ use <lib/mount.scad>
 /* [Hidden] */
 $fn = $preview ? 40 : 120;
 
-function RIB_END() = 0;    // wall tip under the lens (the axis column), ends well inside the foot
-function RIB_H() = 45;     // wall height at the riser
-function RIB_T() = 4;      // wall thickness along z: stays clear of the bolt heads of the z = 55 row (z from 51)
+function RIB_END() = 0;    // where the wall's tapered tip meets the foot, under the lens axis
+function RIB_T() = MT();   // wall thickness along z: same as the riser, one solid contiguous wall
 function WALL_GAP() = 3;   // gap between the lens body and the curved top of the wall
 function CORNER_R() = 5;   // plan corner radius of the foot
 function EDGE_R() = 4;     // radius of the riser's top corners
-function RISER_R() = 2;    // radius of the riser's outer vertical edges
-function _wall_top(x) = min(RIB_H(), AH() - sqrt(max(0, pow(LENS_R() + WALL_GAP(), 2) - x * x)));
+// wall top: the lens curve (WALL_GAP below the lens body) from the riser inward to x = WALL_ARC_X, then a smooth cubic that
+// leaves the arc tangentially and lands tangent on the foot at RIB_END(), so there is no step and no sharp edge at the foot
+function WALL_ARC_X() = 24;
+function _arc(x) = AH() - sqrt(pow(LENS_R() + WALL_GAP(), 2) - pow(min(x, LENS_R() + WALL_GAP() - 0.05), 2));
+function _arc_slope(x) = x / sqrt(pow(LENS_R() + WALL_GAP(), 2) - x * x);
+function _wall_top(x) =
+    x >= WALL_ARC_X() ? _arc(x)
+    : let (h = WALL_ARC_X() - RIB_END(), t = (x - RIB_END()) / h,
+           y0 = FT(), y1 = _arc(WALL_ARC_X()), m1 = _arc_slope(WALL_ARC_X()) * h)
+      (2*t*t*t - 3*t*t + 1) * y0 + (t*t*t - 2*t*t + t) * 0 + (-2*t*t*t + 3*t*t) * y1 + (t*t*t - t*t) * m1;
 
 // rounded rectangle in the xy plane
 module _rrect(x0, y0, x1, y1, r) {
@@ -42,16 +49,10 @@ module part_eaf_sled() {
     fz1 = max(zr + MT(), PH_Z()[1] + 10);       // foot back edge
     difference() {
         union() {
-            // riser plate: top corners rounded (seen from the front) and the outer vertical edges rounded (seen from above)
-            intersection() {
-                translate([0, 0, zr - 1]) linear_extrude(MT() + 2) hull() {
-                    translate([rx0, 0]) square([rx1 - rx0, 1]);
-                    _rrect(rx0, ry1 - 2 * EDGE_R(), rx1, ry1, EDGE_R());
-                }
-                rotate([-90, 0, 0]) mirror([0, 1, 0]) linear_extrude(ry1) hull() {
-                    translate([rx0, zr]) square([1, MT()]);
-                    for (z = [zr + RISER_R(), zr + MT() - RISER_R()]) translate([rx1 - RISER_R(), z]) circle(r = RISER_R(), $fn = 32);
-                }
+            // riser plate: only the two top corners are rounded (seen from the front); the vertical edges stay square so the gussets meet the wall
+            translate([0, 0, zr]) linear_extrude(MT()) hull() {
+                translate([rx0, 0]) square([rx1 - rx0, 1]);
+                _rrect(rx0, ry1 - 2 * EDGE_R(), rx1, ry1, EDGE_R());
             }
             // foot: on the plate, and a shelf past the plate edge that the cube lies on; plan corners rounded
             translate([0, 0, 0]) rotate([-90, 0, 0]) mirror([0, 1, 0]) linear_extrude(FT()) _rrect(fx0, fz0, rx1, fz1, CORNER_R());
@@ -59,7 +60,7 @@ module part_eaf_sled() {
             // following the lens curve with WALL_GAP clearance; carries the cube's cantilever moment into the foot
             translate([0, 0, zr]) linear_extrude(RIB_T())
                 polygon(concat([[RIB_END(), FT() - 0.02], [rx0 + 0.02, FT() - 0.02]],
-                               [for (i = [0 : 24]) let (x = rx0 + 0.02 - i * (rx0 + 0.02 - RIB_END()) / 24) [x, _wall_top(x)]]));
+                               [for (i = [0 : 40]) let (x = rx0 + 0.02 - i * (rx0 + 0.02 - RIB_END()) / 40) [x, _wall_top(x)]]));
             // supports on the back face (the side away from the cube): two gussets up the wall, so the cube side is obvious
             for (gx = [face_cx() - 2, rx1 - 4]) translate([gx, 0, zr + MT() - 0.02]) rotate([90, 0, 90])
                 linear_extrude(4) polygon([[0, 0], [ry1 - 4, 0], [0, GUSSET_D() + 0.02]]);

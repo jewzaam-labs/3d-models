@@ -11,7 +11,7 @@ parametric: no
 
 ![cover](images/cover.png)
 
-Plate, lens, cube and pulley values are measured; the plate hole spacing and the side slot positions were read from a not-to-scale sketch. The Pegasus FocusCube v2 lies on its side on the foot and bolts straight to a riser plate, its shaft points back toward the camera through the riser, and the printed 20-tooth pulley lands in the belt plane of the saddle in [sigma-20-art-eaf-belt](../sigma-20-art-eaf-belt/README.md). A foot rests on the dovetail plate with two slots over the front row of the plate's holes: loosen, slide the sled out, tighten to set the belt tension. Nothing is printed behind the riser except the two back gussets.
+Plate, lens, cube and pulley values are measured; the plate hole spacing and the side slot positions were read from a not-to-scale sketch. The Pegasus FocusCube v2 lies on its side on the foot and bolts straight to a riser plate, its shaft points back toward the camera through the riser, and the printed 20-tooth pulley lands in the belt plane of the saddle in [sigma-20-art-eaf-belt](../sigma-20-art-eaf-belt/README.md). A foot rests on the dovetail plate with four slots over the plate's two rows of holes: loosen, slide the sled out, tighten to set the belt tension.
 
 ## Measurement sheets
 

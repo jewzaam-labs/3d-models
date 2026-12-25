@@ -42,7 +42,7 @@ module part_eaf_sled() {
     zr = z_face();                                      // riser front face = cube shaft face
     fx0 = min(HX1(), HX2()) - (SLOT_L() - BOLT_D()) - BOLT_D() / 2 - 8;         // foot inner edge
     fz0 = min(zr - CUBE_D(), PH_Z()[0] - 10);   // foot front edge, under the whole cube
-    fz1 = zr + MT() + GUSSET_D() + CORNER_R();   // foot back edge: just under the back gussets, nothing more
+    fz1 = max(zr + MT() + GUSSET_D() + CORNER_R(), PH_Z()[1] + 10);   // foot back edge: reaches the rear row of plate holes
     difference() {
         union() {
             // riser plate: only the two top corners are rounded (seen from the front); the vertical edges stay square so the gussets meet the wall

@@ -17,22 +17,13 @@ use <lib/mount.scad>
 /* [Hidden] */
 $fn = $preview ? 40 : 120;
 
-function RIB_END() = 0;    // where the wall's tapered tip meets the foot, under the lens axis
 function RIB_T() = MT();   // wall thickness along z: same as the riser, one solid contiguous wall
-function WALL_GAP() = 3;   // gap between the lens body and the curved top of the wall
+// The wall is a plain quarter-circle fillet: tangent to the foot at x = rx0 - WALL_R and tangent (vertical) to the riser's
+// lens-side face at height FT + WALL_R. Centre (rx0 - WALL_R, FT + WALL_R). Its nearest point to the lens axis is the top, at
+// distance sqrt(rx0^2 + (AH - FT - WALL_R)^2) >= rx0 = LENS_R + LENS_GAP + 0.0, so it never gets closer to the lens than the riser.
+function WALL_R() = 44;
 function CORNER_R() = 5;   // plan corner radius of the foot
 function EDGE_R() = 4;     // radius of the riser's top corners
-// wall top: the lens curve (WALL_GAP below the lens body) from the riser inward to x = WALL_ARC_X, then a smooth cubic that
-// leaves the arc tangentially and lands tangent on the foot at RIB_END(), so there is no step and no sharp edge at the foot
-function WALL_ARC_X() = 24;
-function _arc(x) = AH() - sqrt(pow(LENS_R() + WALL_GAP(), 2) - pow(min(x, LENS_R() + WALL_GAP() - 0.05), 2));
-function _arc_slope(x) = x / sqrt(pow(LENS_R() + WALL_GAP(), 2) - x * x);
-function _wall_top(x) =
-    x >= WALL_ARC_X() ? _arc(x)
-    : let (h = WALL_ARC_X() - RIB_END(), t = (x - RIB_END()) / h,
-           y0 = FT(), y1 = _arc(WALL_ARC_X()), m1 = _arc_slope(WALL_ARC_X()) * h)
-      (2*t*t*t - 3*t*t + 1) * y0 + (t*t*t - 2*t*t + t) * 0 + (-2*t*t*t + 3*t*t) * y1 + (t*t*t - t*t) * m1;
-
 // rounded rectangle in the xy plane
 module _rrect(x0, y0, x1, y1, r) {
     hull() for (x = [x0 + r, x1 - r], y = [y0 + r, y1 - r]) translate([x, y]) circle(r = r, $fn = 48);
@@ -56,11 +47,11 @@ module part_eaf_sled() {
             }
             // foot: on the plate, and a shelf past the plate edge that the cube lies on; plan corners rounded
             translate([0, 0, 0]) rotate([-90, 0, 0]) mirror([0, 1, 0]) linear_extrude(FT()) _rrect(fx0, fz0, rx1, fz1, CORNER_R());
-            // wall: grows from the riser's inner side face and runs under the lens toward the slot area, its top
-            // following the lens curve with WALL_GAP clearance; carries the cube's cantilever moment into the foot
+            // wall: a quarter-circle fillet between the riser's lens-side face and the foot, full riser thickness
             translate([0, 0, zr]) linear_extrude(RIB_T())
-                polygon(concat([[RIB_END(), FT() - 0.02], [rx0 + 0.02, FT() - 0.02]],
-                               [for (i = [0 : 40]) let (x = rx0 + 0.02 - i * (rx0 + 0.02 - RIB_END()) / 40) [x, _wall_top(x)]]));
+                polygon(concat([[rx0 + 0.02, FT() - 0.02], [rx0 - WALL_R(), FT() - 0.02]],
+                               [for (i = [0 : 48]) let (a = -90 + i * 90 / 48) [rx0 - WALL_R() + WALL_R() * cos(a), FT() + WALL_R() + WALL_R() * sin(a)]],
+                               [[rx0 + 0.02, FT() + WALL_R()]]));
             // supports on the back face (the side away from the cube): two gussets up the wall, so the cube side is obvious
             for (gx = [face_cx() - 2, rx1 - 4]) translate([gx, 0, zr + MT() - 0.02]) rotate([90, 0, 90])
                 linear_extrude(4) polygon([[0, 0], [ry1 - 4, 0], [0, GUSSET_D() + 0.02]]);

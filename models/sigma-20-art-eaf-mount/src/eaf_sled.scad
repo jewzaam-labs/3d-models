@@ -26,7 +26,7 @@ module part_eaf_sled() {
     rx1 = cube_x1() + 5;                                // riser outer edge
     ry1 = FT() + CUBE_X() + 5;                          // riser top
     zr = z_face();                                      // riser front face = cube shaft face
-    fx0 = min(HX1(), HX2()) - SLOT_L() / 2 - 8;         // foot inner edge
+    fx0 = min(HX1(), HX2()) - (SLOT_L() - BOLT_D()) - BOLT_D() / 2 - 8;         // foot inner edge
     fz0 = min(zr - CUBE_D(), PH_Z()[0] - 10);   // foot front edge, under the whole cube
     fz1 = max(zr + MT(), PH_Z()[1] + 10);       // foot back edge
     difference() {
@@ -50,7 +50,7 @@ module part_eaf_sled() {
             translate([face_cx() + a * MHY() / 2, face_cy() + b * MHX() / 2, zr - 1]) cylinder(d = MHD(), h = MT() + 2);
         // cut: four tension slots along x over the plate holes (two rows)
         for (h = SLOTS()) color("red")
-            translate([h[0], -1, h[1]]) rotate([-90, 0, 0])
+            translate([h[0] - (SLOT_L() - BOLT_D()) / 2, -1, h[1]]) rotate([-90, 0, 0])
                 hull() for (dx = [-1, 1]) translate([dx * (SLOT_L() - BOLT_D()) / 2, 0, 0]) cylinder(d = BOLT_D(), h = FT() + 2);
     }
 }

@@ -16,7 +16,8 @@ function RW()  = 30;      // focus ring width (known)
 function RR()  = 40;      // focus ring radius (known)
 function LENS_R() = 45;   // lens body radius: OD about 90 mm (owner), from the front of the plate to the focus ring
 function HOOD_R() = 45;   // front of the lens: same 90 mm OD as the body (owner: no wider hood)
-function BZ()  = RZ() + RW() / 2;   // belt plane: centre of the saddle channel, along z
+function BELT_SHIFT() = 4; // belt plane moved toward the plate front from the ring centre: the 21 mm saddle then sits flush with the ring's front edge (ring 30 wide), which moves the riser away from the plate bolt heads
+function BZ()  = RZ() + RW() / 2 - BELT_SHIFT();   // belt plane: centre of the saddle channel, along z
 
 // ---- belt
 function LENS_GAP() = 3;  // riser lens-side edge to the lens body with the sled pushed fully in (tight, not crazy); the sled then slides OUT to tension the belt

@@ -67,7 +67,8 @@ function cube_x1() = cube_x0() + CUBE_Y();
 function face_cx() = cube_x0() + CUBE_Y() / 2;            // centre of the shaft face, across the plate
 function face_cy() = FT() + CUBE_LIFT() + CUBE_X() / 2;                 // centre of the shaft face, up
 // shaft face z: the belt plane minus coupler/pulley stack back from the riser
-function z_face() = BZ() - PUL_BZ() - PUL_OFF();   // the gear base sits PUL_OFF from the cube face, inside the riser's big gear hole
+function HUB_EXT() = MT(); // extra hub length on the owner's reprinted gear: its base starts PUL_OFF from the cube face (inside the riser's big hole) and reaches this much further, so the belt zone still lands on the ring
+function z_face() = BZ() - PUL_BZ() - PUL_OFF() - HUB_EXT();   // the riser stays where it was; the gear is the part that is adjusted
 
 // ---- the plate's own holes and slots (owner sketch, sheet 1; spacing and slot z are read from a not-to-scale sketch)
 function PH_X() = [-21.5, 0, 21.5];   // three round holes across, centred on the lens axis (31 mm from the left edge)

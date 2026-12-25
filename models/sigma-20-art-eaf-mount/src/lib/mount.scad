@@ -31,7 +31,7 @@ function MHX() = 40;      // mounting hole spacing across (sheet 2, C: measured)
 function MHY() = 27.5;    // mounting hole spacing up (sheet 2, D: measured)
 function MHD() = 3.2;     // M3 clearance
 function SX()  = 0;       // shaft centre offset from the face centre, across (sheet 2, E = 28 = 56/2)
-function SY()  = -MHY() / 2;   // shaft centre offset from the face centre, up: owner's test print shows the shaft is centred between the two lens-side mounting screws (13.75 mm from the face centre), not at F = 14 mm from the end
+function SY()  = -MHY() / 2 + 1;   // shaft centre offset from the face centre, up: owner's test print: shaft centred between the two lens-side mounting screws (13.75 mm from the face centre), then moved 1 mm away from the lens
 function SL()  = 14;      // shaft stub beyond the cube face (sheet 3, H: measured)
 function SHAFT_D() = 5;   // motor shaft (Pegasus guide)
 function PUL_H() = 20.1;  // printed 20T pulley total height (Thingiverse 7015604: 7.6 base + 11 teeth + 1.5 retainer)
@@ -42,7 +42,7 @@ function PUL_D() = 21.45; // pulley largest diameter (Thingiverse 7015604 boundi
 function MT()  = 6;       // riser plate thickness
 function FT()  = 6;       // foot thickness
 function PUL_OFF() = 2;   // cube face to the pulley start (sheet 3, K: measured); the riser's big hole lets the gear base sit this close
-function GEAR_HOLE_D() = 24; // hole through the riser for the gear base (21.45 mm across), a slot as long as the cube's slide
+function GEAR_HOLE_D() = 25; // hole through the riser for the gear base (21.45 mm across), a slot as long as the cube's slide
 function HZ1() = 15.5;      // ASK plate hole / slot centre 1: z from the plate front end
 function HX1() = 0;       // ASK plate hole / slot centre 1: x from the lens axis
 function HZ2() = 15.5;      // ASK plate hole / slot centre 2

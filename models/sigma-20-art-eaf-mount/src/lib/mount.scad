@@ -31,7 +31,7 @@ function MHX() = 40;      // mounting hole spacing across (sheet 2, C: measured)
 function MHY() = 27.5;    // mounting hole spacing up (sheet 2, D: measured)
 function MHD() = 3.2;     // M3 clearance
 function SX()  = 0;       // shaft centre offset from the face centre, across (sheet 2, E = 28 = 56/2)
-function SY()  = -17.5;   // shaft centre offset from the face centre, up (sheet 2, F = 14 from bottom, centre at 31.5)
+function SY()  = -MHY() / 2;   // shaft centre offset from the face centre, up: owner's test print shows the shaft is centred between the two lens-side mounting screws (13.75 mm from the face centre), not at F = 14 mm from the end
 function SL()  = 14;      // shaft stub beyond the cube face (sheet 3, H: measured)
 function SHAFT_D() = 5;   // motor shaft (Pegasus guide)
 function PUL_H() = 20.1;  // printed 20T pulley total height (Thingiverse 7015604: 7.6 base + 11 teeth + 1.5 retainer)
@@ -41,7 +41,8 @@ function PUL_D() = 21.45; // pulley largest diameter (Thingiverse 7015604 boundi
 // ---- sled (cube bolts straight to it)
 function MT()  = 6;       // riser plate thickness
 function FT()  = 6;       // foot thickness
-function PUL_OFF() = 2;   // cube face to the pulley start (sheet 3, K: measured)
+function PUL_OFF() = 2;   // cube face to the pulley start (sheet 3, K: measured); the riser's big hole lets the gear base sit this close
+function GEAR_HOLE_D() = 24; // hole through the riser for the gear base (21.45 mm across), a slot as long as the cube's slide
 function HZ1() = 15.5;      // ASK plate hole / slot centre 1: z from the plate front end
 function HX1() = 0;       // ASK plate hole / slot centre 1: x from the lens axis
 function HZ2() = 15.5;      // ASK plate hole / slot centre 2
@@ -57,8 +58,8 @@ function SLOTS() = [for (z = PH_Z(), x = [HX1(), HX2()]) [x, z]];   // both rows
 // shaft height above the plate top = foot thickness + shaft distance from the side face (E). The belt is open,
 // so the centre distance is free: the cube sits as close to the lens as LENS_GAP allows, to keep its weight near the plate.
 function CUBE_LIFT() = 3;  // nominal gap between the cube's side and the foot; the riser's holes are slots so the cube slides down onto the foot
-function SLOT_DOWN() = 4;  // slot travel below the nominal hole position (reaches the foot with 1 mm to spare)
-function SLOT_UP() = 2;    // slot travel above it
+function SLOT_DOWN() = 3.5; // slot travel below the nominal hole position: cube rests 3 mm down, 0.5 mm to spare (owner's print: about 1 mm was left)
+function SLOT_UP() = 0.5;   // slot travel above it
 function shaft_y() = FT() + CUBE_LIFT() + CUBE_X() / 2 + SX();
 function cube_x0() = LENS_R() + LENS_GAP() + 5;           // cube end nearest the lens: 5 mm riser overhang plus the gap
 function shaft_x() = cube_x0() + (CUBE_Y() / 2 + SY());
@@ -66,7 +67,7 @@ function cube_x1() = cube_x0() + CUBE_Y();
 function face_cx() = cube_x0() + CUBE_Y() / 2;            // centre of the shaft face, across the plate
 function face_cy() = FT() + CUBE_LIFT() + CUBE_X() / 2;                 // centre of the shaft face, up
 // shaft face z: the belt plane minus coupler/pulley stack back from the riser
-function z_face() = BZ() - PUL_BZ() - PUL_OFF() - MT();
+function z_face() = BZ() - PUL_BZ() - PUL_OFF();   // the gear base sits PUL_OFF from the cube face, inside the riser's big gear hole
 
 // ---- the plate's own holes and slots (owner sketch, sheet 1; spacing and slot z are read from a not-to-scale sketch)
 function PH_X() = [-21.5, 0, 21.5];   // three round holes across, centred on the lens axis (31 mm from the left edge)

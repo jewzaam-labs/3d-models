@@ -40,12 +40,12 @@ function PUL_D() = 21.45; // pulley largest diameter (Thingiverse 7015604 boundi
 function MT()  = 6;       // riser plate thickness
 function FT()  = 6;       // foot thickness
 function PUL_OFF() = 2;   // cube face to the pulley start (sheet 3, K: measured)
-function HZ1() = 15;      // ASK plate hole / slot centre 1: z from the plate front end
-function HX1() = 30;      // ASK plate hole / slot centre 1: x from the lens axis
-function HZ2() = 40;      // ASK plate hole / slot centre 2
-function HX2() = 30;      // ASK plate hole / slot centre 2
+function HZ1() = 55;      // ASK plate hole / slot centre 1: z from the plate front end
+function HX1() = 0;       // ASK plate hole / slot centre 1: x from the lens axis
+function HZ2() = 55;      // ASK plate hole / slot centre 2
+function HX2() = 21.5;      // ASK plate hole / slot centre 2
 function BOLT_D() = 5.5;  // ASK plate thread diameter + clearance
-function SLOT_L() = 24;   // sled slot length along x (tension travel is this minus the bolt)
+function SLOT_L() = 18;   // sled slot length along x (tension travel is this minus the bolt)
 
 
 // derived: cube lying on its side on the foot (a 56 mm side face down, shaft 14 mm from the end that faces the lens).
@@ -59,3 +59,11 @@ function face_cx() = cube_x0() + CUBE_Y() / 2;            // centre of the shaft
 function face_cy() = FT() + CUBE_X() / 2;                 // centre of the shaft face, up
 // shaft face z: the belt plane minus coupler/pulley stack back from the riser
 function z_face() = BZ() - PUL_BZ() - PUL_OFF() - MT();
+
+// ---- the plate's own holes and slots (owner sketch, sheet 1; spacing and slot z are read from a not-to-scale sketch)
+function PH_X() = [-21.5, 0, 21.5];   // three round holes across, centred on the lens axis (31 mm from the left edge)
+function PH_Z() = 55;                 // their z from the plate end (hood end assumed)
+function PH_D() = 6;                  // hole diameter
+function PS_L() = 19;                 // side slot length along the plate
+function PS_W() = 5.5;                // side slot width (assumed from the sketch)
+function PS_XZ() = [[-44.5, 17], [-44.5, 64], [44.5, 64]];   // side slots: x (8 mm in from the edge), z

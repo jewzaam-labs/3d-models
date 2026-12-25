@@ -6,12 +6,12 @@
 
 // ---- dovetail plate (William Optics, lens centred on it)
 function PW()  = 105;     // plate width (known)
-function PT()  = 8;       // ASK plate thickness
+function PT()  = 18;      // plate thickness (sheet 1, A: measured)
 function PL()  = 200;     // ASK plate length
 
 // ---- lens on the plate
 function AH()  = 64;      // ASK lens axis height above the plate top (24 below the ring + 40 ring radius, assumed)
-function RZ()  = 70;      // ASK plate front end to the focus ring front face
+function RZ()  = 82;      // plate front end to the focus ring front face (sheet 1, B: measured)
 function RW()  = 30;      // focus ring width (known)
 function RR()  = 40;      // focus ring radius (known)
 function LENS_R() = 45;   // ASK lens body radius behind the ring (placeholder)
@@ -25,21 +25,21 @@ function CD()  = 92;      // axis to shaft centre distance for the 360 mm loop (
 function CUBE_X() = 56;   // body size across the plate (assumed orientation)
 function CUBE_Y() = 63;   // body size up (assumed orientation)
 function CUBE_D() = 39;   // body depth, from the shaft face toward the lens front
-function MHX() = 42;      // ASK mounting hole spacing across (placeholder)
-function MHY() = 42;      // ASK mounting hole spacing up (placeholder)
+function MHX() = 40;      // mounting hole spacing across (sheet 2, C: measured)
+function MHY() = 27.5;    // mounting hole spacing up (sheet 2, D: measured)
 function MHD() = 3.2;     // M3 clearance
-function SX()  = 0;       // ASK shaft centre offset from the face centre, across (+x)
-function SY()  = 0;       // ASK shaft centre offset from the face centre, up (+y)
-function SL()  = 30;      // ASK shaft stub length beyond the cube face (must reach past the pulley)
+function SX()  = 0;       // shaft centre offset from the face centre, across (sheet 2, E = 28 = 56/2)
+function SY()  = -17.5;   // shaft centre offset from the face centre, up (sheet 2, F = 14 from bottom, centre at 31.5)
+function SL()  = 14;      // shaft stub beyond the cube face (sheet 3, H: measured)
 function SHAFT_D() = 5;   // motor shaft (Pegasus guide)
-function PUL_H() = 17;    // ASK printed 20-tooth pulley total height (sheet 3, I)
-function PUL_BZ() = 12;   // ASK belt zone centre from the pulley end facing the cube
-function PUL_D() = 19;    // ASK pulley flange diameter
+function PUL_H() = 20.1;  // printed 20T pulley total height (Thingiverse 7015604: 7.6 base + 11 teeth + 1.5 retainer)
+function PUL_BZ() = 13.3;  // belt zone centre from the cube end (base 7.6 + 0.5 idler, belt zone to 18.6; centre 13.35)
+function PUL_D() = 21.45; // pulley largest diameter (Thingiverse 7015604 bounding box)
 
 // ---- sled (cube bolts straight to it)
 function MT()  = 6;       // riser plate thickness
 function FT()  = 6;       // foot thickness
-function PUL_OFF() = 2;   // ASK offset from the riser back face to the pulley (room for the set screw inserts)
+function PUL_OFF() = 2;   // cube face to the pulley start (sheet 3, K: measured)
 function HZ1() = 15;      // ASK plate hole / slot centre 1: z from the plate front end
 function HX1() = 30;      // ASK plate hole / slot centre 1: x from the lens axis
 function HZ2() = 40;      // ASK plate hole / slot centre 2

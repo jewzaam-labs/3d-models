@@ -11,7 +11,7 @@ function PL()  = 200;     // ASK plate length
 
 // ---- lens on the plate
 function AH()  = 64;      // ASK lens axis height above the plate top (24 below the ring + 40 ring radius, assumed)
-function RZ()  = 82;      // plate front end to the focus ring front face (sheet 1, B: measured)
+function RZ()  = 51;      // plate front end to the focus ring front face: B = 82 to the mounting ring, minus 30 ring and 1 dead zone
 function RW()  = 30;      // focus ring width (known)
 function RR()  = 40;      // focus ring radius (known)
 function LENS_R() = 45;   // ASK lens body radius behind the ring (placeholder)

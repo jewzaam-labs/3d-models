@@ -17,8 +17,19 @@ use <lib/mount.scad>
 /* [Hidden] */
 $fn = $preview ? 40 : 120;
 
-function RIB_END() = 36;   // rib tip: just past the outer end of the foot slots, clear of the bolt heads
-function RIB_H() = 45;     // rib height at the riser
+function RIB_END() = 0;    // wall tip under the lens (the axis column), ends well inside the foot
+function RIB_H() = 45;     // wall height at the riser
+function RIB_T() = 4;      // wall thickness along z: stays clear of the bolt heads of the z = 55 row (z from 51)
+function WALL_GAP() = 3;   // gap between the lens body and the curved top of the wall
+function CORNER_R() = 5;   // plan corner radius of the foot
+function EDGE_R() = 4;     // radius of the riser's top corners
+function RISER_R() = 2;    // radius of the riser's outer vertical edges
+function _wall_top(x) = min(RIB_H(), AH() - sqrt(max(0, pow(LENS_R() + WALL_GAP(), 2) - x * x)));
+
+// rounded rectangle in the xy plane
+module _rrect(x0, y0, x1, y1, r) {
+    hull() for (x = [x0 + r, x1 - r], y = [y0 + r, y1 - r]) translate([x, y]) circle(r = r, $fn = 48);
+}
 function GUSSET_D() = 8;    // back gusset depth: stays 4 mm clear of the belt (z from BZ - 3) and of the pulley (x)
 
 module part_eaf_sled() {
@@ -31,14 +42,24 @@ module part_eaf_sled() {
     fz1 = max(zr + MT(), PH_Z()[1] + 10);       // foot back edge
     difference() {
         union() {
-            // riser plate
-            translate([rx0, 0, zr]) cube([rx1 - rx0, ry1, MT()]);
-            // foot: on the plate, and a shelf past the plate edge that the cube lies on
-            translate([fx0, 0, fz0]) cube([rx1 - fx0, FT(), fz1 - fz0]);
-            // foot rib: grows from the riser's inner side face toward the slots under the lens, standing on the foot,
-            // to carry the cube's cantilever moment into the part of the foot that is clamped to the plate
-            translate([0, 0, zr]) linear_extrude(MT())
-                polygon([[rx0 + 0.02, FT() - 0.02], [RIB_END(), FT() - 0.02], [rx0 + 0.02, RIB_H()]]);
+            // riser plate: top corners rounded (seen from the front) and the outer vertical edges rounded (seen from above)
+            intersection() {
+                translate([0, 0, zr - 1]) linear_extrude(MT() + 2) hull() {
+                    translate([rx0, 0]) square([rx1 - rx0, 1]);
+                    _rrect(rx0, ry1 - 2 * EDGE_R(), rx1, ry1, EDGE_R());
+                }
+                rotate([-90, 0, 0]) mirror([0, 1, 0]) linear_extrude(ry1) hull() {
+                    translate([rx0, zr]) square([1, MT()]);
+                    for (z = [zr + RISER_R(), zr + MT() - RISER_R()]) translate([rx1 - RISER_R(), z]) circle(r = RISER_R(), $fn = 32);
+                }
+            }
+            // foot: on the plate, and a shelf past the plate edge that the cube lies on; plan corners rounded
+            translate([0, 0, 0]) rotate([-90, 0, 0]) mirror([0, 1, 0]) linear_extrude(FT()) _rrect(fx0, fz0, rx1, fz1, CORNER_R());
+            // wall: grows from the riser's inner side face and runs under the lens toward the slot area, its top
+            // following the lens curve with WALL_GAP clearance; carries the cube's cantilever moment into the foot
+            translate([0, 0, zr]) linear_extrude(RIB_T())
+                polygon(concat([[RIB_END(), FT() - 0.02], [rx0 + 0.02, FT() - 0.02]],
+                               [for (i = [0 : 24]) let (x = rx0 + 0.02 - i * (rx0 + 0.02 - RIB_END()) / 24) [x, _wall_top(x)]]));
             // supports on the back face (the side away from the cube): two gussets up the wall, so the cube side is obvious
             for (gx = [face_cx() - 2, rx1 - 4]) translate([gx, 0, zr + MT() - 0.02]) rotate([90, 0, 90])
                 linear_extrude(4) polygon([[0, 0], [ry1 - 4, 0], [0, GUSSET_D() + 0.02]]);

@@ -40,12 +40,14 @@ function PUL_D() = 21.45; // pulley largest diameter (Thingiverse 7015604 boundi
 function MT()  = 6;       // riser plate thickness
 function FT()  = 6;       // foot thickness
 function PUL_OFF() = 2;   // cube face to the pulley start (sheet 3, K: measured)
-function HZ1() = 55;      // ASK plate hole / slot centre 1: z from the plate front end
+function HZ1() = 15.5;      // ASK plate hole / slot centre 1: z from the plate front end
 function HX1() = 0;       // ASK plate hole / slot centre 1: x from the lens axis
-function HZ2() = 55;      // ASK plate hole / slot centre 2
+function HZ2() = 15.5;      // ASK plate hole / slot centre 2
 function HX2() = 21.5;      // ASK plate hole / slot centre 2
 function BOLT_D() = 5.5;  // ASK plate thread diameter + clearance
-function SLOT_L() = 18;   // sled slot length along x (tension travel is this minus the bolt)
+function SLOT_L() = 18;      // sled slot length along x (tension travel is this minus the bolt)
+// one sled slot per hole in the two rows, over x = 0 and 21.5
+function SLOTS() = [for (z = PH_Z(), x = [HX1(), HX2()]) [x, z]];
 
 
 // derived: cube lying on its side on the foot (a 56 mm side face down, shaft 14 mm from the end that faces the lens).
@@ -62,7 +64,7 @@ function z_face() = BZ() - PUL_BZ() - PUL_OFF() - MT();
 
 // ---- the plate's own holes and slots (owner sketch, sheet 1; spacing and slot z are read from a not-to-scale sketch)
 function PH_X() = [-21.5, 0, 21.5];   // three round holes across, centred on the lens axis (31 mm from the left edge)
-function PH_Z() = 55;                 // their z from the plate end (hood end assumed)
+function PH_Z() = [15.5, 55];         // z of the two hole rows from the plate front end (same three x in each row)
 function PH_D() = 6;                  // hole diameter
 function PS_L() = 19;                 // side slot length along the plate
 function PS_W() = 5.5;                // side slot width (assumed from the sketch)

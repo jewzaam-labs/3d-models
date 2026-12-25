@@ -23,8 +23,8 @@ module part_eaf_sled() {
     ry1 = FT() + CUBE_X() + 5;                          // riser top
     zr = z_face();                                      // riser front face = cube shaft face
     fx0 = min(HX1(), HX2()) - SLOT_L() / 2 - 8;         // foot inner edge
-    fz0 = min(zr - CUBE_D(), min(HZ1(), HZ2()) - 10);   // foot front edge, under the whole cube
-    fz1 = max(zr + MT(), max(HZ1(), HZ2()) + 10);       // foot back edge
+    fz0 = min(zr - CUBE_D(), PH_Z()[0] - 10);   // foot front edge, under the whole cube
+    fz1 = max(zr + MT(), PH_Z()[1] + 10);       // foot back edge
     difference() {
         union() {
             // riser plate
@@ -37,8 +37,8 @@ module part_eaf_sled() {
         // cut: four M3 holes for the cube (C vertical, D across)
         for (a = [-1, 1], b = [-1, 1]) color("red")
             translate([face_cx() + a * MHY() / 2, face_cy() + b * MHX() / 2, zr - 1]) cylinder(d = MHD(), h = MT() + 2);
-        // cut: two tension slots along x at the plate hole positions
-        for (h = [[HX1(), HZ1()], [HX2(), HZ2()]]) color("red")
+        // cut: four tension slots along x over the plate holes (two rows)
+        for (h = SLOTS()) color("red")
             translate([h[0], -1, h[1]]) rotate([-90, 0, 0])
                 hull() for (dx = [-1, 1]) translate([dx * (SLOT_L() - BOLT_D()) / 2, 0, 0]) cylinder(d = BOLT_D(), h = FT() + 2);
     }

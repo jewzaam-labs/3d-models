@@ -19,6 +19,7 @@ $fn = $preview ? 40 : 120;
 
 function RIB_END() = 36;   // rib tip: just past the outer end of the foot slots, clear of the bolt heads
 function RIB_H() = 45;     // rib height at the riser
+function GUSSET_D() = 8;    // back gusset depth: stays 4 mm clear of the belt (z from BZ - 3) and of the pulley (x)
 
 module part_eaf_sled() {
     rx0 = cube_x0() - 5;                                // riser inner edge
@@ -40,7 +41,7 @@ module part_eaf_sled() {
                 polygon([[rx0 + 0.02, FT() - 0.02], [RIB_END(), FT() - 0.02], [rx0 + 0.02, RIB_H()]]);
             // supports on the back face (the side away from the cube): three gussets up the wall, so the cube side is obvious
             for (gx = [rx0, face_cx() - 2, rx1 - 4]) translate([gx, 0, zr + MT() - 0.02]) rotate([90, 0, 90])
-                linear_extrude(4) polygon([[0, 0], [ry1 - 4, 0], [0, 10.02]]);
+                linear_extrude(4) polygon([[0, 0], [ry1 - 4, 0], [0, GUSSET_D() + 0.02]]);
         }
         // cut: shaft hole through the riser
         color("red") translate([shaft_x(), shaft_y(), zr - 1]) cylinder(d = SHAFT_D() + 4, h = MT() + 2);

@@ -17,6 +17,9 @@ use <lib/mount.scad>
 /* [Hidden] */
 $fn = $preview ? 40 : 120;
 
+function RIB_END() = 36;   // rib tip: just past the outer end of the foot slots, clear of the bolt heads
+function RIB_H() = 45;     // rib height at the riser
+
 module part_eaf_sled() {
     rx0 = cube_x0() - 5;                                // riser inner edge
     rx1 = cube_x1() + 5;                                // riser outer edge
@@ -31,6 +34,10 @@ module part_eaf_sled() {
             translate([rx0, 0, zr]) cube([rx1 - rx0, ry1, MT()]);
             // foot: on the plate, and a shelf past the plate edge that the cube lies on
             translate([fx0, 0, fz0]) cube([rx1 - fx0, FT(), fz1 - fz0]);
+            // foot rib: grows from the riser's inner side face toward the slots under the lens, standing on the foot,
+            // to carry the cube's cantilever moment into the part of the foot that is clamped to the plate
+            translate([0, 0, zr]) linear_extrude(MT())
+                polygon([[rx0 + 0.02, FT() - 0.02], [RIB_END(), FT() - 0.02], [rx0 + 0.02, RIB_H()]]);
             // supports on the back face (the side away from the cube): three gussets to the foot and a
             // top rib with a 45 degree underside, so the part prints without supports and the cube side is obvious
             for (gx = [rx0, face_cx() - 2, rx1 - 4]) translate([gx, 0, zr + MT() - 0.02]) rotate([90, 0, 90])

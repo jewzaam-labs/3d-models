@@ -39,7 +39,7 @@ module cube_body() {
         cube([CUBE_X(), CUBE_Y(), CUBE_D()]);
     // shaft and printed pulley straight on the shaft, behind the riser
     translate([cube_cx() + SX(), cube_cy() + SY(), z_face()]) {
-        color("silver") cylinder(d = SHAFT_D(), h = MT() + PUL_OFF() + PUL_H() + 2);
+        color("silver") cylinder(d = SHAFT_D(), h = SL());
         color("limegreen") translate([0, 0, MT() + PUL_OFF()]) cylinder(d = PUL_D(), h = PUL_H());
     }
 }

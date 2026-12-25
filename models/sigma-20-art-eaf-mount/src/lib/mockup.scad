@@ -38,7 +38,7 @@ module saddle_stub() {
 
 module cube_body() {
     // cube on its side: 56 mm tall, 63 mm across the plate, shaft end 14 mm from the lens-side end
-    color("royalblue") translate([cube_x0(), FT(), z_face() - CUBE_D()]) cube([CUBE_Y(), CUBE_X(), CUBE_D()]);
+    color("royalblue") translate([cube_x0(), FT() + CUBE_LIFT(), z_face() - CUBE_D()]) cube([CUBE_Y(), CUBE_X(), CUBE_D()]);
     // shaft and printed pulley straight on the shaft, behind the riser
     translate([shaft_x(), shaft_y(), z_face()]) {
         color("silver") cylinder(d = SHAFT_D(), h = SL());

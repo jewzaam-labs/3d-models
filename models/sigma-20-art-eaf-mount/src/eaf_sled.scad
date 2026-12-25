@@ -24,6 +24,11 @@ function RIB_T() = MT();   // wall thickness along z: same as the riser, one sol
 function WALL_R() = 44;
 function CORNER_R() = 5;   // plan corner radius of the foot
 function EDGE_R() = 4;     // radius of the riser's top corners
+// vertical slot through the riser: round ends, nominal centre at (x, y), reaching SLOT_DOWN below and SLOT_UP above
+module _vslot(x, y, d, zr) {
+    translate([0, 0, zr - 1]) linear_extrude(MT() + 2) hull() for (dy = [-SLOT_DOWN(), SLOT_UP()]) translate([x, y + dy]) circle(d = d, $fn = 48);
+}
+
 // rounded rectangle in the xy plane
 module _rrect(x0, y0, x1, y1, r) {
     hull() for (x = [x0 + r, x1 - r], y = [y0 + r, y1 - r]) translate([x, y]) circle(r = r, $fn = 48);
@@ -33,11 +38,11 @@ function GUSSET_D() = 8;    // back gusset depth: stays 4 mm clear of the belt (
 module part_eaf_sled() {
     rx0 = cube_x0() - 5;                                // riser inner edge
     rx1 = cube_x1() + 5;                                // riser outer edge
-    ry1 = FT() + CUBE_X() + 5;                          // riser top
+    ry1 = FT() + CUBE_LIFT() + CUBE_X() + 5;                          // riser top
     zr = z_face();                                      // riser front face = cube shaft face
     fx0 = min(HX1(), HX2()) - (SLOT_L() - BOLT_D()) - BOLT_D() / 2 - 8;         // foot inner edge
     fz0 = min(zr - CUBE_D(), PH_Z()[0] - 10);   // foot front edge, under the whole cube
-    fz1 = max(zr + MT(), PH_Z()[1] + 10);       // foot back edge
+    fz1 = zr + MT() + GUSSET_D() + CORNER_R();   // foot back edge: just under the back gussets, nothing more
     difference() {
         union() {
             // riser plate: only the two top corners are rounded (seen from the front); the vertical edges stay square so the gussets meet the wall
@@ -56,11 +61,11 @@ module part_eaf_sled() {
             for (gx = [face_cx() - 2, rx1 - 4]) translate([gx, 0, zr + MT() - 0.02]) rotate([90, 0, 90])
                 linear_extrude(4) polygon([[0, 0], [ry1 - 4, 0], [0, GUSSET_D() + 0.02]]);
         }
-        // cut: shaft hole through the riser
-        color("red") translate([shaft_x(), shaft_y(), zr - 1]) cylinder(d = SHAFT_D() + 4, h = MT() + 2);
-        // cut: four M3 holes for the cube (C vertical, D across)
+        // cut: shaft slot through the riser, and four M3 slots for the cube (C vertical, D across). All are short vertical
+        // slots so the cube can slide down until it rests on the foot, which takes up measurement error
+        color("red") _vslot(shaft_x(), shaft_y(), SHAFT_D() + 4, zr);
         for (a = [-1, 1], b = [-1, 1]) color("red")
-            translate([face_cx() + a * MHY() / 2, face_cy() + b * MHX() / 2, zr - 1]) cylinder(d = MHD(), h = MT() + 2);
+            _vslot(face_cx() + a * MHY() / 2, face_cy() + b * MHX() / 2, MHD(), zr);
         // cut: four tension slots along x over the plate holes (two rows)
         for (h = SLOTS()) color("red")
             translate([h[0] - (SLOT_L() - BOLT_D()) / 2, -1, h[1]]) rotate([-90, 0, 0])

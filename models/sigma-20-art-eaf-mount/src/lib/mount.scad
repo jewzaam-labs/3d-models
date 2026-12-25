@@ -48,9 +48,9 @@ function HZ2() = 15.5;      // ASK plate hole / slot centre 2
 function HX2() = 21.5;      // ASK plate hole / slot centre 2
 function BOLT_D() = 5.5;  // ASK plate thread diameter + clearance
 function SLOT_L() = 18;      // sled slot length along x (tension travel is this minus the bolt)
-// one sled slot per front-row hole, over x = 0 and 21.5. With the sled pushed fully in the plate bolt sits at the
+// one sled slot per plate hole in both rows, over x = 0 and 21.5. With the sled pushed fully in the plate bolt sits at the
 // slot's outer (+x) end; the slot runs inward (-x) from the hole, so sliding the sled out moves the bolt toward its inner end
-function SLOTS() = [for (x = [HX1(), HX2()]) [x, PH_Z()[0]]];   // only the front row: the cube sits over it; nothing is printed behind the riser to reach the rear row
+function SLOTS() = [for (z = PH_Z(), x = [HX1(), HX2()]) [x, z]];   // both rows of plate holes
 
 
 // derived: cube lying on its side on the foot (a 56 mm side face down, shaft 14 mm from the end that faces the lens).

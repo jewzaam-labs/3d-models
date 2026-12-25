@@ -19,7 +19,8 @@ function HOOD_R() = 45;   // front of the lens: same 90 mm OD as the body (owner
 function BZ()  = RZ() + RW() / 2;   // belt plane: centre of the saddle channel, along z
 
 // ---- belt
-function CD()  = 92;      // axis to shaft centre distance for the 360 mm loop (design value)
+function LENS_GAP() = 5;  // clearance from the riser's lens-side edge to the lens body (the belt is open, so the centre distance is free)
+function CD()  = sqrt(shaft_x() * shaft_x() + (AH() - shaft_y()) * (AH() - shaft_y()));   // derived: axis to shaft centre distance
 
 // ---- FocusCube v2 (Pegasus): body 56 x 63 x 39, 5 mm motor shaft, 4 x M3 bolts
 function CUBE_X() = 56;   // body size across the plate (assumed orientation)
@@ -51,11 +52,11 @@ function SLOTS() = [for (z = PH_Z(), x = [HX1(), HX2()]) [x, z]];
 
 
 // derived: cube lying on its side on the foot (a 56 mm side face down, shaft 14 mm from the end that faces the lens).
-// shaft height above the plate top = foot thickness + shaft distance from the side face (E); the belt centre
-// distance CD is a slanted distance, so a lower shaft is also closer in x.
+// shaft height above the plate top = foot thickness + shaft distance from the side face (E). The belt is open,
+// so the centre distance is free: the cube sits as close to the lens as LENS_GAP allows, to keep its weight near the plate.
 function shaft_y() = FT() + CUBE_X() / 2 + SX();
-function shaft_x() = sqrt(CD() * CD() - (AH() - shaft_y()) * (AH() - shaft_y()));
-function cube_x0() = shaft_x() - (CUBE_Y() / 2 + SY());   // cube end nearest the lens
+function cube_x0() = LENS_R() + LENS_GAP() + 5;           // cube end nearest the lens: 5 mm riser overhang plus the gap
+function shaft_x() = cube_x0() + (CUBE_Y() / 2 + SY());
 function cube_x1() = cube_x0() + CUBE_Y();
 function face_cx() = cube_x0() + CUBE_Y() / 2;            // centre of the shaft face, across the plate
 function face_cy() = FT() + CUBE_X() / 2;                 // centre of the shaft face, up

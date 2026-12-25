@@ -48,8 +48,14 @@ function BOLT_D() = 5.5;  // ASK plate thread diameter + clearance
 function SLOT_L() = 24;   // sled slot length along x (tension travel is this minus the bolt)
 
 
-// derived: the cube face plane, the cube centre
-function cube_cx() = CD() - SX();
-function cube_cy() = AH() - SY();
+// derived: cube lying on its side on the foot (a 56 mm side face down, shaft 14 mm from the end that faces the lens).
+// shaft height above the plate top = foot thickness + shaft distance from the side face (E); the belt centre
+// distance CD is a slanted distance, so a lower shaft is also closer in x.
+function shaft_y() = FT() + CUBE_X() / 2 + SX();
+function shaft_x() = sqrt(CD() * CD() - (AH() - shaft_y()) * (AH() - shaft_y()));
+function cube_x0() = shaft_x() - (CUBE_Y() / 2 + SY());   // cube end nearest the lens
+function cube_x1() = cube_x0() + CUBE_Y();
+function face_cx() = cube_x0() + CUBE_Y() / 2;            // centre of the shaft face, across the plate
+function face_cy() = FT() + CUBE_X() / 2;                 // centre of the shaft face, up
 // shaft face z: the belt plane minus coupler/pulley stack back from the riser
 function z_face() = BZ() - PUL_BZ() - PUL_OFF() - MT();

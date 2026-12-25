@@ -2,7 +2,7 @@
 PROOF OF CONCEPT, placeholder dimensions (see lib/mount.scad, values marked ASK).
 Sled for the Pegasus FocusCube v2 on the dovetail plate beside a Sigma 20mm Art.
 
-The cube bolts straight to a riser plate (shaft through it, pointing back toward the camera so the
+The cube lies on its side on the foot and bolts straight to a riser plate (shaft through it, pointing back toward the camera so the
 pulley lands in the belt plane). A foot rests on the plate top and carries two slots across the plate
 (along x): loosen the bolts, slide the sled to set belt tension, tighten. The foot reaches past the
 plate edge because the shaft is CD from the lens axis and the plate half width is smaller.
@@ -18,25 +18,25 @@ use <lib/mount.scad>
 $fn = $preview ? 40 : 120;
 
 module part_eaf_sled() {
-    rx0 = cube_cx() - CUBE_X() / 2 - 5;                 // riser left edge
-    rx1 = cube_cx() + CUBE_X() / 2 + 5;                 // riser right edge
-    ry1 = cube_cy() + CUBE_Y() / 2 + 5;                 // riser top
+    rx0 = cube_x0() - 5;                                // riser inner edge
+    rx1 = cube_x1() + 5;                                // riser outer edge
+    ry1 = FT() + CUBE_X() + 5;                          // riser top
     zr = z_face();                                      // riser front face = cube shaft face
-    fx0 = min(HX1(), HX2()) - SLOT_L() / 2 - 8;         // foot left edge
-    fz0 = min(zr, min(HZ1(), HZ2()) - 10);              // foot front edge
+    fx0 = min(HX1(), HX2()) - SLOT_L() / 2 - 8;         // foot inner edge
+    fz0 = min(zr - CUBE_D(), min(HZ1(), HZ2()) - 10);   // foot front edge, under the whole cube
     fz1 = max(zr + MT(), max(HZ1(), HZ2()) + 10);       // foot back edge
     difference() {
         union() {
             // riser plate
             translate([rx0, 0, zr]) cube([rx1 - rx0, ry1, MT()]);
-            // foot on the plate, from inside the plate edge to the riser
+            // foot: on the plate, and a shelf past the plate edge that the cube lies on
             translate([fx0, 0, fz0]) cube([rx1 - fx0, FT(), fz1 - fz0]);
         }
         // cut: shaft hole through the riser
-        color("red") translate([cube_cx() + SX(), cube_cy() + SY(), zr - 1]) cylinder(d = SHAFT_D() + 4, h = MT() + 2);
-        // cut: four M3 holes for the cube
+        color("red") translate([shaft_x(), shaft_y(), zr - 1]) cylinder(d = SHAFT_D() + 4, h = MT() + 2);
+        // cut: four M3 holes for the cube (C vertical, D across)
         for (a = [-1, 1], b = [-1, 1]) color("red")
-            translate([cube_cx() + a * MHX() / 2, cube_cy() + b * MHY() / 2, zr - 1]) cylinder(d = MHD(), h = MT() + 2);
+            translate([face_cx() + a * MHY() / 2, face_cy() + b * MHX() / 2, zr - 1]) cylinder(d = MHD(), h = MT() + 2);
         // cut: two tension slots along x at the plate hole positions
         for (h = [[HX1(), HZ1()], [HX2(), HZ2()]]) color("red")
             translate([h[0], -1, h[1]]) rotate([-90, 0, 0])

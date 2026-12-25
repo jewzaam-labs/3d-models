@@ -38,12 +38,9 @@ module part_eaf_sled() {
             // to carry the cube's cantilever moment into the part of the foot that is clamped to the plate
             translate([0, 0, zr]) linear_extrude(MT())
                 polygon([[rx0 + 0.02, FT() - 0.02], [RIB_END(), FT() - 0.02], [rx0 + 0.02, RIB_H()]]);
-            // supports on the back face (the side away from the cube): three gussets to the foot and a
-            // top rib with a 45 degree underside, so the part prints without supports and the cube side is obvious
+            // supports on the back face (the side away from the cube): three gussets up the wall, so the cube side is obvious
             for (gx = [rx0, face_cx() - 2, rx1 - 4]) translate([gx, 0, zr + MT() - 0.02]) rotate([90, 0, 90])
                 linear_extrude(4) polygon([[0, 0], [ry1 - 4, 0], [0, 10.02]]);
-            translate([rx0, 0, zr + MT() - 0.02]) rotate([90, 0, 90]) linear_extrude(rx1 - rx0)
-                polygon([[ry1 - 12, 0], [ry1 - 4, 8.02], [ry1, 8.02], [ry1, 0]]);
         }
         // cut: shaft hole through the riser
         color("red") translate([shaft_x(), shaft_y(), zr - 1]) cylinder(d = SHAFT_D() + 4, h = MT() + 2);

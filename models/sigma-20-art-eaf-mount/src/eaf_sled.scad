@@ -59,7 +59,7 @@ module part_eaf_sled() {
                                [for (i = [0 : 48]) let (a = -90 + i * 90 / 48) [rx0 - WALL_R() + WALL_R() * cos(a), FT() + WALL_R() + WALL_R() * sin(a)]],
                                [[rx0 + 0.02, FT() + WALL_R()]]));
             // supports on the back face (the side away from the cube): two gussets up the wall, so the cube side is obvious
-            for (gx = [face_cx(), rx1 - 4]) translate([gx, 0, zr + MT() - 0.02]) rotate([90, 0, 90])
+            for (gx = [shaft_x() + GEAR_HOLE_D() / 2 + 2, rx1 - 4]) translate([gx, 0, zr + MT() - 0.02]) rotate([90, 0, 90])
                 linear_extrude(4) polygon([[0, 0], [ry1 - 4, 0], [0, GUSSET_D() + 0.02]]);
         }
         // cut: one big hole (a vertical slot) through the riser for the gear base, centred on the shaft, and four M3 slots for

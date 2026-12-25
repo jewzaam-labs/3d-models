@@ -30,18 +30,16 @@ function MHY() = 42;      // ASK mounting hole spacing up (placeholder)
 function MHD() = 3.2;     // M3 clearance
 function SX()  = 0;       // ASK shaft centre offset from the face centre, across (+x)
 function SY()  = 0;       // ASK shaft centre offset from the face centre, up (+y)
-function SL()  = 30;      // ASK shaft length beyond the cube face
+function SL()  = 30;      // ASK shaft stub length beyond the cube face (must reach past the pulley)
 function SHAFT_D() = 5;   // motor shaft (Pegasus guide)
-function CPL() = 20;      // ASK coupler length
-function CPD() = 12;      // ASK coupler outside diameter
-function PUL_H() = 17;    // ASK printed 20-tooth pulley total height
+function PUL_H() = 17;    // ASK printed 20-tooth pulley total height (sheet 3, I)
 function PUL_BZ() = 12;   // ASK belt zone centre from the pulley end facing the cube
 function PUL_D() = 19;    // ASK pulley flange diameter
 
 // ---- sled (cube bolts straight to it)
 function MT()  = 6;       // riser plate thickness
 function FT()  = 6;       // foot thickness
-function GAP() = 2;       // clearance between the riser back face and the coupler end
+function PUL_OFF() = 2;   // ASK offset from the riser back face to the pulley (room for the set screw inserts)
 function HZ1() = 15;      // ASK plate hole / slot centre 1: z from the plate front end
 function HX1() = 30;      // ASK plate hole / slot centre 1: x from the lens axis
 function HZ2() = 40;      // ASK plate hole / slot centre 2
@@ -49,15 +47,9 @@ function HX2() = 30;      // ASK plate hole / slot centre 2
 function BOLT_D() = 5.5;  // ASK plate thread diameter + clearance
 function SLOT_L() = 24;   // sled slot length along x (tension travel is this minus the bolt)
 
-// ---- guide scope shoe (other side, placeholder block)
-function SHX() = -72;     // ASK shoe centre x from the lens axis
-function SHY() = 30;      // ASK shoe seat height above the plate top
-function SHW() = 30;      // ASK shoe width across
-function SHL() = 50;      // ASK shoe length along z
-function SHH() = 12;      // ASK shoe height
 
 // derived: the cube face plane, the cube centre
 function cube_cx() = CD() - SX();
 function cube_cy() = AH() - SY();
 // shaft face z: the belt plane minus coupler/pulley stack back from the riser
-function z_face() = BZ() - PUL_BZ() - CPL() - GAP() - MT();
+function z_face() = BZ() - PUL_BZ() - PUL_OFF() - MT();

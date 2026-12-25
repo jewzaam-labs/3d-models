@@ -31,6 +31,12 @@ module part_eaf_sled() {
             translate([rx0, 0, zr]) cube([rx1 - rx0, ry1, MT()]);
             // foot: on the plate, and a shelf past the plate edge that the cube lies on
             translate([fx0, 0, fz0]) cube([rx1 - fx0, FT(), fz1 - fz0]);
+            // supports on the back face (the side away from the cube): three gussets to the foot and a
+            // top rib with a 45 degree underside, so the part prints without supports and the cube side is obvious
+            for (gx = [rx0, face_cx() - 2, rx1 - 4]) translate([gx, 0, zr + MT() - 0.02]) rotate([90, 0, 90])
+                linear_extrude(4) polygon([[0, 0], [ry1 - 4, 0], [0, 10.02]]);
+            translate([rx0, 0, zr + MT() - 0.02]) rotate([90, 0, 90]) linear_extrude(rx1 - rx0)
+                polygon([[ry1 - 12, 0], [ry1 - 4, 8.02], [ry1, 8.02], [ry1, 0]]);
         }
         // cut: shaft hole through the riser
         color("red") translate([shaft_x(), shaft_y(), zr - 1]) cylinder(d = SHAFT_D() + 4, h = MT() + 2);

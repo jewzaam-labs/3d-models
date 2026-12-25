@@ -33,7 +33,7 @@ Only the circled letters need a measurement; everything else is known or calcula
 ## Decisions
 
 - **Cube bolts straight to the sled** (not through the Pegasus L-bracket): fewer parts and a lower stack.
-- **Cube beside the lens, on its side on the foot shelf past the plate edge:** a 56 mm side face lies on the foot, so the cube's weight is on the foot, not the riser. The shaft is 14 mm from the cube end that faces the lens and 28 mm above the foot, so it sits lower than the lens axis; the belt is open, so the centre distance is free: the riser's lens-side edge sits 5 mm from the 90 mm lens, which puts the shaft about 69 mm across from the axis (centre distance about 75 mm). Tension is the sled sliding along the line from lens to shaft.
+- **Cube beside the lens, on its side on the foot shelf past the plate edge:** a 56 mm side face lies on the foot, so the cube's weight is on the foot, not the riser. The shaft is 14 mm from the cube end that faces the lens and 28 mm above the foot, so it sits lower than the lens axis; the belt is open, so the centre distance is free: the riser's lens-side edge sits 3 mm from the 90 mm lens with the sled pushed fully in, which puts the shaft about 67 mm across from the axis. The slots run inward from the plate holes, so tension is the sled sliding OUT (up to 12.5 mm), and the belt is cut to the length that fits at the fully-in position.
 - **Shaft toward the camera:** the cube body sits in front of the belt plane, where there is room beside the hood.
 - **No coupler:** the printed 20-tooth GT2 pulley sits straight on the 5 mm shaft, offset from the cube face to make room for its set screw inserts.
 - **Saddle on the far side:** the belt saddle and its lock are on the side of the lens opposite the cube.

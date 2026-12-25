@@ -19,7 +19,7 @@ function HOOD_R() = 45;   // front of the lens: same 90 mm OD as the body (owner
 function BZ()  = RZ() + RW() / 2;   // belt plane: centre of the saddle channel, along z
 
 // ---- belt
-function LENS_GAP() = 5;  // clearance from the riser's lens-side edge to the lens body (the belt is open, so the centre distance is free)
+function LENS_GAP() = 3;  // riser lens-side edge to the lens body with the sled pushed fully in (tight, not crazy); the sled then slides OUT to tension the belt
 function CD()  = sqrt(shaft_x() * shaft_x() + (AH() - shaft_y()) * (AH() - shaft_y()));   // derived: axis to shaft centre distance
 
 // ---- FocusCube v2 (Pegasus): body 56 x 63 x 39, 5 mm motor shaft, 4 x M3 bolts
@@ -47,7 +47,8 @@ function HZ2() = 15.5;      // ASK plate hole / slot centre 2
 function HX2() = 21.5;      // ASK plate hole / slot centre 2
 function BOLT_D() = 5.5;  // ASK plate thread diameter + clearance
 function SLOT_L() = 18;      // sled slot length along x (tension travel is this minus the bolt)
-// one sled slot per hole in the two rows, over x = 0 and 21.5
+// one sled slot per hole in the two rows, over x = 0 and 21.5. With the sled pushed fully in the plate bolt sits at the
+// slot's outer (+x) end; the slot runs inward (-x) from the hole, so sliding the sled out moves the bolt toward its inner end
 function SLOTS() = [for (z = PH_Z(), x = [HX1(), HX2()]) [x, z]];
 
 

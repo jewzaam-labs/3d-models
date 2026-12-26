@@ -11,19 +11,19 @@ parametric: no
 
 ![cover](images/cover.png)
 
-The owner's SQA55 adapter shoe (from `telescope-guide-rings.scad`) stands with its base as a vertical wall on the side of the dovetail plate opposite the [FocusCube sled](../sigma-20-art-eaf-mount/README.md), so a guide scope's shoe slides in along the plate with the dovetail channel opening sideways. A foot on the plate carries two slots over the plate's two rear slots, and two curved arms tie the back of the shoe wall to the foot.
+The owner's SQA55 adapter shoe (from `telescope-guide-rings.scad`) stands with its base as a vertical wall on the side of the dovetail plate opposite the [FocusCube sled](../sigma-20-art-eaf-mount/README.md), so a guide scope's shoe slides in along the plate with the dovetail channel opening sideways. A foot on the plate carries two slots across the plate, over the plate's two rear slots and offset from each other in z, and two curved arms tie the back of the shoe wall to the foot.
 
 ## Constraints
 
 - Fits: William Optics dovetail plate, 105 mm wide. Rear plate slots at x = -44.5 mm (8 mm in from the edge) and x = -21.5 mm (31 mm in), from the owner's description.
 - Shoe: the SQA55 rear-ring shoe profile unchanged: 34 mm channel at the base, walls leaning in at 30 degrees, 11 mm high, three M3 heat set insert holes at 22 mm spacing, 52 mm long.
-- Foot: 7.25 mm margin from each slot to the foot edge, as on the FocusCube sled.
+- Foot: 7.25 mm margin from the slots to the foot edge, as on the FocusCube sled. Slots are 24 mm long (18.5 mm of travel), across the plate, 12 mm apart in z.
 - Open value: the z position of the rear plate slots (`REAR_SLOT_Z` in `src/synta_shoe_mount.scad`) is a placeholder until the mounting ring's width is known.
 
 ## Decisions
 
 - **Base wall back face clears the outer slot's bolt head:** the wall stands 6 mm outside the outer slot, so the shoe overhangs the plate edge by 4.5 mm.
-- **Slots run along the plate (z), 12.5 mm of travel:** the plate's own slots run along z, so the two together allow fore and aft adjustment of the guide scope.
+- **Foot slots run across the plate, staggered in z:** the plate's own slots run along z, so crossing them gives adjustment in both directions; the two bolts are 12 mm apart in z (inside the plate slots' 19 mm length) rather than in a line. Nominally each bolt sits at the slot's outer end, so the foot slides outward, away from the bolt heads.
 - **Curved arms are quarter-circle fillets (34 mm radius):** the same smooth curve as the FocusCube sled's wall, one at each end of the shoe so the foot's slots stay clear.
 - **Insert holes on the top side of the shoe:** the heat set inserts sit in the upper wall so the screws are reached from above.
 

@@ -16,7 +16,7 @@ The owner's SQA55 adapter shoe (from `telescope-guide-rings.scad`) stands with i
 ## Constraints
 
 - Fits: William Optics dovetail plate, 105 mm wide. Rear plate slots at x = -44.5 mm (8 mm in from the edge) and x = -21.5 mm (31 mm in), from the owner's description.
-- Shoe: the SQA55 rear-ring shoe profile unchanged: 34 mm channel at the base, walls leaning in at 30 degrees, 11 mm high, three M3 heat set insert holes at 22 mm spacing, 52 mm long.
+- Shoe: the SQA55 rear-ring shoe profile unchanged: 34 mm channel at the base, walls leaning in at 30 degrees, 11 mm high, two M3 heat set insert holes at 22 mm spacing, shortened from 52 to 42 mm long.
 - Foot: 7.25 mm margin from the slots to the foot edge, as on the FocusCube sled. Slots are 24 mm long (18.5 mm of travel), across the plate, 12 mm apart in z.
 - Open value: the z position of the rear plate slots (`REAR_SLOT_Z` in `src/synta_shoe_mount.scad`) is a placeholder until the mounting ring's width is known.
 

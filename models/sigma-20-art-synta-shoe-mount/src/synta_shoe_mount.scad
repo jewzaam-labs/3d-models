@@ -9,8 +9,8 @@ fillets, like the sled's wall) tie the back of the shoe wall to the foot.
 Units mm. Frame: x across the plate (-x is the shoe side), y up from the plate top, z along the plate from its front end.
 Origin: lens axis at x=0, plate top at y=0, plate front end at z=0.
 
-Parameters (assumptions the owner should confirm are marked ASK):
-  REAR_SLOT_Z    ASK z of both rear plate slots (x = -44.5 and -21.5), from the plate front end
+Parameters :
+  REAR_SLOT_Z    where the mount is drawn along the plate; not a fit value: the plate slots run along z, so the real z is set by where the bolts sit in them
   SHOE_L         shoe length along the plate (shortened from the SQA55 shoe's 52 to 42: two insert holes)
   SLOT_L         length of the two foot slots along z
   ARM_R          radius of the two curved arms
@@ -24,7 +24,7 @@ $fn = $preview ? 40 : 120;
 PW = 105;
 X_OUT = -44.5;            // outer rear slot: 8 mm in from the plate edge
 X_IN = -21.5;             // inner rear slot: 31 mm in from the edge, the same inset as the first hole of the sled model
-REAR_SLOT_Z = 135;        // ASK
+REAR_SLOT_Z = 135;        // drawing position only, see the header
 BOLT_D = 5.5;             // slot width (plate thread plus clearance, as in the sled)
 SLOT_L = 24;              // slot length along x (across the plate): 18.5 mm of travel
 SLOT_DZ = 6;              // the two slots sit this far either side of the shoe centre in z (not in a line); each bolt stays inside the plate's own 19 mm slot

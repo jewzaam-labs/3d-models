@@ -35,7 +35,7 @@ FOOT_MARGIN = 7.25;       // foot edge to the nearest slot edge (owner)
 CORNER_R = 5;             // plan corner radius of the foot
 
 // ---- the shoe, from telescope-guide-rings.scad
-HOLE_ID = 4;              // M3 heat set insert hole
+HOLE_ID = 4;              // hole for an M3 x 5.7 heat set insert
 HOLE_H = 6;               // insert depth, also the thickness of the side walls
 SHOE_BASE_W = 32 + 2;     // dovetail channel width at the bottom
 SHOE_H = 11;              // wall height

@@ -3,7 +3,7 @@ Synta guide-scope shoe on the dovetail plate, opposite the FocusCube sled of sig
 
 The shoe is the owner's SQA55 adapter shoe (telescope-guide-rings.scad, part_SQA55_shoe) turned so its base is a vertical
 wall: the dovetail channel opens outward (-x), past the plate edge, and the guide scope's rail runs along the plate (z).
-A foot on the plate carries two slots over the plate's two rear slots (slots along z), and two curved arms (quarter-circle
+A foot on the plate carries two slots over the plate's two rear slots (foot slots across the plate, offset from each other in z so the two bolts are not in a line), and two curved arms (quarter-circle
 fillets, like the sled's wall) tie the back of the shoe wall to the foot.
 
 Units mm. Frame: x across the plate (-x is the shoe side), y up from the plate top, z along the plate from its front end.
@@ -26,7 +26,8 @@ X_OUT = -44.5;            // outer rear slot: 8 mm in from the plate edge
 X_IN = -21.5;             // inner rear slot: 31 mm in from the edge, the same inset as the first hole of the sled model
 REAR_SLOT_Z = 135;        // ASK
 BOLT_D = 5.5;             // slot width (plate thread plus clearance, as in the sled)
-SLOT_L = 18;              // slot length along z: 12.5 mm of travel
+SLOT_L = 24;              // slot length along x (across the plate): 18.5 mm of travel
+SLOT_DZ = 6;              // the two slots sit this far either side of the shoe centre in z (not in a line); each bolt stays inside the plate's own 19 mm slot
 
 // ---- foot
 FT = 6;                   // foot thickness
@@ -90,7 +91,7 @@ module part_synta_shoe_mount() {
     z1 = zc + SHOE_L / 2;
     xb = X_OUT - 6;                         // back face of the shoe's base wall: clear of the outer slot's bolt head
     xo = xb - PLATE_BASE_H;                 // outer face of the base wall
-    xi = X_IN + BOLT_D / 2 + FOOT_MARGIN;   // foot inner edge
+    xi = X_IN + SLOT_L - BOLT_D / 2 + FOOT_MARGIN;   // foot inner edge: past the inner slot's far end (the foot slides outward from the nominal position)
     difference() {
         union() {
             // foot, plan corners rounded
@@ -103,9 +104,10 @@ module part_synta_shoe_mount() {
                                [for (i = [0 : 48]) let (a = -90 - i * 90 / 48) [xb + ARM_R + ARM_R * cos(a), FT + ARM_R + ARM_R * sin(a)]],
                                [[xb - 0.02, FT + ARM_R]]));
         }
-        // cut: two slots along z over the plate's rear slots
-        for (x = [X_OUT, X_IN]) translate([x, -1, 0]) rotate([-90, 0, 0])
-            hull() for (dz = [-1, 1]) translate([0, -(zc + dz * (SLOT_L - BOLT_D) / 2), 0]) cylinder(d = BOLT_D, h = FT + 2);
+        // cut: two slots across the plate (along x), staggered in z. Nominal position: each plate bolt at the slot's outer (-x) end,
+        // so the foot can only slide outward, away from the bolt heads.
+        for (p = [[X_OUT, zc - SLOT_DZ], [X_IN, zc + SLOT_DZ]]) translate([p[0] + (SLOT_L - BOLT_D) / 2, -1, p[1]]) rotate([-90, 0, 0])
+            hull() for (dx = [-1, 1]) translate([dx * (SLOT_L - BOLT_D) / 2, 0, 0]) cylinder(d = BOLT_D, h = FT + 2);
     }
 }
 
